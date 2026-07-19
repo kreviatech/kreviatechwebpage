@@ -253,6 +253,170 @@
         font-size: 4rem;
       }
     }
+
+    /* =========================================================
+       HERO RESPONSIVE TYPOGRAPHY & LAYOUT SYSTEM (MEDIA QUERIES)
+       ========================================================= */
+
+    /* Base Fluid Hero Typography */
+    .hero-title {
+      font-size: clamp(2.15rem, 5.5vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+      line-height: 1.6;
+    }
+
+    .hero-tag {
+      font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+    }
+
+    /* --- Screen Width Media Queries --- */
+
+    /* Mobile Small (< 480px) */
+    @media screen and (max-width: 480px) {
+      .hero-container {
+        padding-top: 5.5rem !important;
+        padding-bottom: 3.5rem !important;
+      }
+      .hero-title {
+        font-size: 2.15rem !important;
+        line-height: 1.05 !important;
+        margin-bottom: 0.85rem !important;
+      }
+      .hero-desc {
+        font-size: 0.875rem !important;
+        margin-bottom: 1.25rem !important;
+      }
+      .hero-tag {
+        margin-bottom: 0.85rem !important;
+        padding: 0.35rem 0.75rem !important;
+      }
+      .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem !important;
+      }
+      .hero-btns a {
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem 1.25rem !important;
+        font-size: 0.725rem !important;
+      }
+    }
+
+    /* Mobile Large & Tablets (481px to 768px) */
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      .hero-container {
+        padding-top: 6.5rem !important;
+        padding-bottom: 4.5rem !important;
+      }
+      .hero-title {
+        font-size: 3.25rem !important;
+        line-height: 1.02 !important;
+        margin-bottom: 1rem !important;
+      }
+      .hero-desc {
+        font-size: 0.975rem !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .hero-btns a {
+        padding: 0.85rem 1.5rem !important;
+        font-size: 0.75rem !important;
+      }
+    }
+
+    /* Laptops & Small Displays (769px to 1280px) */
+    @media screen and (min-width: 769px) and (max-width: 1280px) {
+      .hero-container {
+        padding-top: 7rem !important;
+        padding-bottom: 4.5rem !important;
+      }
+      .hero-title {
+        font-size: 4rem !important;
+        line-height: 0.98 !important;
+        margin-bottom: 1.25rem !important;
+      }
+      .hero-desc {
+        font-size: 1.05rem !important;
+        margin-bottom: 1.75rem !important;
+      }
+    }
+
+    /* Medium Laptops & Desktops (1281px to 1536px) */
+    @media screen and (min-width: 1281px) and (max-width: 1536px) {
+      .hero-title {
+        font-size: 4.75rem !important;
+        line-height: 0.96 !important;
+        margin-bottom: 1.35rem !important;
+      }
+      .hero-desc {
+        font-size: 1.125rem !important;
+        margin-bottom: 2rem !important;
+      }
+    }
+
+    /* Large & Ultra-wide Screens (> 1536px) */
+    @media screen and (min-width: 1537px) {
+      .hero-title {
+        font-size: 5.75rem !important;
+        line-height: 0.95 !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .hero-desc {
+        font-size: 1.25rem !important;
+        margin-bottom: 2.25rem !important;
+      }
+    }
+
+    /* --- Screen Height Media Queries (Viewport Height Optimization for Laptops) --- */
+
+    /* Height-constrained Laptops (max-height: 800px) */
+    @media screen and (max-height: 800px) and (min-width: 769px) {
+      .hero-container {
+        padding-top: 6rem !important;
+        padding-bottom: 3.5rem !important;
+      }
+      .hero-title {
+        font-size: clamp(2.5rem, 5.5vh + 1vw, 4.25rem) !important;
+        margin-bottom: 0.85rem !important;
+      }
+      .hero-desc {
+        font-size: clamp(0.875rem, 2vh, 1.05rem) !important;
+        margin-bottom: 1.35rem !important;
+      }
+      .hero-tag {
+        margin-bottom: 0.85rem !important;
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+      }
+    }
+
+    /* Very Low Height Laptops / Netbooks (max-height: 680px) */
+    @media screen and (max-height: 680px) {
+      .hero-container {
+        padding-top: 5rem !important;
+        padding-bottom: 2.5rem !important;
+      }
+      .hero-title {
+        font-size: clamp(1.85rem, 4.5vh + 0.8vw, 3rem) !important;
+        margin-bottom: 0.65rem !important;
+      }
+      .hero-desc {
+        font-size: 0.85rem !important;
+        margin-bottom: 1rem !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .hero-tag {
+        margin-bottom: 0.65rem !important;
+      }
+    }
   </style>
 </head>
 
@@ -342,30 +506,29 @@
     <div class="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-obsidian/25 to-transparent z-10 pointer-events-none"></div>
 
     <!-- Content -->
-    <div class="relative z-20 w-full h-full flex flex-col justify-end pt-28 pb-16 sm:pb-20 md:pb-24 px-6 max-w-7xl mx-auto">
+    <div class="hero-container relative z-20 w-full h-full flex flex-col justify-end px-6 max-w-7xl mx-auto">
       <div class="max-w-4xl">
         <div
-          class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-3.5 py-1.5 mb-4 md:mb-5 backdrop-blur-sm bg-white/5">
+          class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-3.5 py-1.5 backdrop-blur-sm bg-white/5">
           <span class="w-2 h-2 bg-acid rounded-full animate-pulse"></span>
-          <span class="text-[0.65rem] sm:text-xs uppercase tracking-[0.25em] text-gray-400">Reliable Technology Partner</span>
+          <span class="uppercase tracking-[0.25em] text-gray-400">Reliable Technology Partner</span>
         </div>
-        <h1
-          class="hero-title font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tighter mb-4 md:mb-5">
+        <h1 class="hero-title font-display font-bold tracking-tighter">
           <span class="gradient-text block">WE BUILD</span>
           <span class="text-acid block">PERSONALIZED</span>
           <span class="gradient-text block">BUSINESS SOLUTIONS</span>
         </h1>
-        <p class="hero-desc text-gray-400 text-sm sm:text-base md:text-lg max-w-xl md:max-w-2xl mb-6 md:mb-8 leading-relaxed">
+        <p class="hero-desc text-gray-400 max-w-xl md:max-w-2xl leading-relaxed">
           Your reliable technology partner—building custom digital solutions that fit your business, streamline
           operations, and drive sustainable growth.
         </p>
         <div class="hero-btns flex flex-wrap gap-3.5 md:gap-4">
           <a href="#services"
-            class="btn-slide border border-white/20 text-white text-[0.7rem] sm:text-xs uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold inline-flex items-center gap-2.5">
+            class="btn-slide border border-white/20 text-white uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold inline-flex items-center gap-2.5">
             Explore Services <i class="fa-solid fa-arrow-down"></i>
           </a>
           <a href="#contact"
-            class="bg-acid text-obsidian text-[0.7rem] sm:text-xs uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-2.5">
+            class="bg-acid text-obsidian uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-2.5">
             Start a Project <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
