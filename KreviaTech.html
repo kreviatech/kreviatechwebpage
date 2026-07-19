@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KreviaTech — IT Services & Solutions</title>
+  <title>KreviaTech — Personalized Business Solutions</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
   </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
     body { background: #050505; color: #E1E1E1; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
 
     /* Noise Overlay */
@@ -87,17 +87,8 @@
     .carousel-img {
       width: 100%; height: 100%; object-fit: cover;
       filter: brightness(0.35) contrast(1.15);
-      transform: scale(1.1);
-      transition: transform 8s ease-out;
+      transform: scale(1);
     }
-    .carousel-slide.active .carousel-img { transform: scale(1); }
-
-    /* Accordion */
-    .accordion-content {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.5s ease-in-out, padding 0.3s ease;
-    }
-    .accordion-content.open { max-height: 300px; }
 
     /* Button Slide Effect */
     .btn-slide { position: relative; overflow: hidden; z-index: 1; }
@@ -109,10 +100,7 @@
     .btn-slide:hover::before { transform: translateY(0); }
     .btn-slide:hover { color: #050505; }
 
-    /* Stagger children */
-    .stagger-in > * { opacity: 0; transform: translateY(30px); }
-
-    /* Counter animation */
+    /* Counter */
     .counter { font-variant-numeric: tabular-nums; }
 
     /* Toast */
@@ -165,14 +153,16 @@
   <div class="noise-overlay"></div>
 
   <!-- ========== NAVIGATION ========== -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[100] transition-all duration-500">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[100] bg-obsidian/90 backdrop-blur-md border-b border-white/5">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
         Krevia<span class="text-acid">Tech</span>
       </a>
       <!-- Desktop Menu -->
       <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">About Us</a>
         <a href="#services" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Services</a>
+        <a href="#projects" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Projects</a>
         <a href="#technologies" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Tech Stack</a>
         <a href="#testimonials" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Testimonials</a>
         <a href="#contact" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Contact</a>
@@ -187,7 +177,9 @@
     </div>
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="md:hidden fixed inset-0 bg-obsidian/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500">
+      <a href="#about" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">About Us</a>
       <a href="#services" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Services</a>
+      <a href="#projects" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Projects</a>
       <a href="#technologies" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Tech Stack</a>
       <a href="#testimonials" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Testimonials</a>
       <a href="#contact" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Contact</a>
@@ -197,7 +189,7 @@
     </div>
   </nav>
 
-  <!-- ========== HERO CAROUSEL ========== -->
+  <!-- ========== HERO SECTION ========== -->
   <section id="hero" class="relative h-screen overflow-hidden">
     <!-- Slides -->
     <div class="carousel-slide active">
@@ -220,19 +212,19 @@
     <!-- Content -->
     <div class="relative z-20 h-full flex flex-col justify-end pb-24 md:pb-32 px-6 max-w-7xl mx-auto">
       <div class="max-w-4xl">
-        <div class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm bg-white/5 opacity-0">
+        <div class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm bg-white/5">
           <span class="w-2 h-2 bg-acid rounded-full animate-pulse"></span>
-          <span class="text-xs uppercase tracking-[0.3em] text-gray-400">IT Solutions Partner</span>
+          <span class="text-xs uppercase tracking-[0.3em] text-gray-400">Reliable Technology Partner</span>
         </div>
         <h1 class="hero-title font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-6">
           <span class="gradient-text block">WE BUILD</span>
-          <span class="text-acid block">DIGITAL</span>
-          <span class="gradient-text block">FUTURES</span>
+          <span class="text-acid block">PERSONALIZED</span>
+          <span class="gradient-text block">BUSINESS SOLUTIONS</span>
         </h1>
-        <p class="hero-desc text-gray-400 text-lg md:text-xl max-w-xl mb-10 leading-relaxed opacity-0">
-          Enterprise-grade IT services, cloud solutions, and digital transformation — engineered for scale.
+        <p class="hero-desc text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+          Your reliable technology partner—building custom digital solutions that fit your business, streamline operations, and drive sustainable growth.
         </p>
-        <div class="hero-btns flex flex-wrap gap-4 opacity-0">
+        <div class="hero-btns flex flex-wrap gap-4">
           <a href="#services" class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold inline-flex items-center gap-3">
             Explore Services <i class="fa-solid fa-arrow-down"></i>
           </a>
@@ -252,7 +244,7 @@
     </div>
 
     <!-- Scroll Indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-0 hero-scroll">
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 hero-scroll">
       <span class="text-[0.6rem] uppercase tracking-[0.3em] text-gray-500">Scroll</span>
       <div class="w-px h-8 bg-gradient-to-b from-acid/50 to-transparent animate-pulse"></div>
     </div>
@@ -260,22 +252,30 @@
 
   <!-- ========== STATS BAR ========== -->
   <section class="relative border-y border-white/5 bg-charcoal/50">
-    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-      <div class="stat-item">
-        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="150">0</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Projects Delivered</div>
+    <div class="max-w-4xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+      <div class="stat-item flex flex-col items-center justify-center">
+        <div class="text-4xl md:text-5xl font-bold text-acid">3+</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2 font-semibold">Projects Delivered</div>
       </div>
-      <div class="stat-item">
-        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="98">0</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Client Retention %</div>
+      <div class="stat-item flex flex-col items-center justify-center">
+        <div class="text-4xl md:text-5xl font-bold text-white">UK, USA & India</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2 font-semibold">Trusted Partners</div>
       </div>
-      <div class="stat-item">
-        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="40">0</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Team Experts</div>
-      </div>
-      <div class="stat-item">
-        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="8">0</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Years Experience</div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT US SECTION ========== -->
+  <section id="about" class="relative py-20 md:py-28 overflow-hidden border-b border-white/5">
+    <div class="ambient-glow top-0 -left-40"></div>
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">About KreviaTech</span>
+      <h2 class="section-title font-display text-3xl md:text-5xl font-bold tracking-tighter gradient-text mb-8">
+        Personalized Technology Solutions
+      </h2>
+      <div class="glass-panel rounded-3xl p-8 md:p-12 neon-hover">
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed">
+          At KreviaTech, we build personalized technology solutions for businesses—not one-size-fits-all products. Backed by industry experience and trusted by clients in the United Kingdom, USA, and India, we focus on quality, transparency, and long-term partnerships, giving every project the dedicated attention it deserves.
+        </p>
       </div>
     </div>
   </section>
@@ -286,116 +286,242 @@
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">What We Do</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">What We Do</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
           OUR SERVICES
         </h2>
-        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
-          Comprehensive IT solutions tailored to accelerate your business growth and digital transformation.
+        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
+          Tailored technology solutions designed to help businesses build, automate, and grow in the digital world.
         </p>
       </div>
 
       <!-- Service Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-in" id="serviceCards">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="serviceCards">
 
         <!-- Card 1 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-cloud text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">Cloud Solutions</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">AWS, Azure & GCP infrastructure design, migration, and management with 99.9% uptime guarantees.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">AWS</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Azure</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">GCP</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-shield-halved text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">Cybersecurity</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">End-to-end security audits, penetration testing, SIEM implementation, and 24/7 threat monitoring.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SOC</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SIEM</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Pentest</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
           <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
           <div class="relative z-10">
             <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-code text-acid text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-3">Custom Development</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">Full-stack web & mobile applications built with modern architectures, microservices, and CI/CD pipelines.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">React</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Node.js</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Flutter</span>
+            <h3 class="text-xl font-bold text-white mb-3">Web & Application Development</h3>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Custom websites, web applications, mobile apps, and enterprise platforms built for performance, scalability, and exceptional user experiences.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">React • Next.js • Flutter</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-gears text-acid text-xl"></i>
             </div>
+            <h3 class="text-xl font-bold text-white mb-3">Custom Software Development</h3>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Business management systems, CRMs, ERP solutions, customer portals, and bespoke software engineered around your unique workflows.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Node.js • Python • PostgreSQL</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-robot text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">AI Chatbots & AI Automation</h3>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Intelligent AI chatbots, customer support automation, workflow automation, knowledge assistants, and AI agents powered by the latest LLM technologies.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">OpenAI • LLMs • LangChain</span>
           </div>
         </div>
 
         <!-- Card 4 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
           <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
           <div class="relative z-10">
             <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-brain text-acid text-xl"></i>
+              <i class="fa-solid fa-bullhorn text-acid text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-3">AI & Machine Learning</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">Intelligent automation, predictive analytics, NLP solutions, and custom ML model training & deployment.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">TensorFlow</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">PyTorch</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">LLM</span>
-            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Marketing Automation</h3>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Automate lead generation, email campaigns, WhatsApp messaging, CRM workflows, customer journeys, and sales follow-ups to increase conversions.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">CRM • WhatsApp API • Email Automation</span>
           </div>
         </div>
 
         <!-- Card 5 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between md:col-span-2 lg:col-span-1">
           <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
           <div class="relative z-10">
             <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-database text-acid text-xl"></i>
+              <i class="fa-solid fa-palette text-acid text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-3">Data Engineering</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">Data pipeline architecture, real-time analytics, data warehousing, and business intelligence dashboards.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Spark</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Kafka</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Snowflake</span>
+            <h3 class="text-xl font-bold text-white mb-3">UI/UX Design & Branding</h3>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">User-centered interface design, wireframes, prototypes, brand identity, and digital experiences that are intuitive, modern, and conversion-focused.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Figma • Adobe CC • Prototyping</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OUR PROJECTS SECTION ========== -->
+  <section id="projects" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5 bg-charcoal/30">
+    <div class="ambient-glow -top-40 -left-40"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 md:mb-20">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Businesses We've Helped Grow</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
+          OUR PROJECTS
+        </h2>
+        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
+          We partner with businesses to build modern digital experiences, automate operations, and create scalable technology solutions.
+        </p>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="projectCards">
+
+        <!-- Project 1 -->
+        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
+          <!-- Screenshot Preview -->
+          <div class="relative h-64 overflow-hidden bg-charcoal">
+            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">bombay-deli.com</span>
+              </div>
+              <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
+            </div>
+            <img src="screenshort/bombaaydili.png" alt="Bombay Delicatessen Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <!-- Card Content -->
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">01 / Case Study</span>
+                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
+                  <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Bombay Delicatessen</h3>
+              <h4 class="text-sm font-medium text-gray-300 mb-4">Restaurant Technology & Digital Experience</h4>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Designed and developed digital solutions to enhance the customer journey, improve online ordering, and strengthen the restaurant's digital presence.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Restaurant Website</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">UX/UI</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Performance</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Digital Experience</span>
+              </div>
+              <a href="https://bombay-deli.com/" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Card 6 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-headset text-acid text-xl"></i>
+        <!-- Project 2 -->
+        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
+          <!-- Screenshot Preview -->
+          <div class="relative h-64 overflow-hidden bg-charcoal">
+            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">goldbankjewellers.co.uk</span>
+              </div>
+              <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Goldbank Jewellers Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
             </div>
-            <h3 class="text-xl font-bold text-white mb-3">Managed IT Services</h3>
-            <p class="text-gray-500 leading-relaxed text-sm mb-6">24/7 infrastructure monitoring, helpdesk support, patch management, and proactive maintenance.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">ITIL</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SLA</span>
-              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">24/7</span>
+            <img src="screenshort/goldbank.png" alt="Goldbank Jewellers Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <!-- Card Content -->
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">02 / Case Study</span>
+                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
+                  <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Goldbank Jewellers</h3>
+              <h4 class="text-sm font-medium text-gray-300 mb-4">Luxury Jewellery & Watch Service Platform</h4>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Built a custom repair management platform, customer enquiry system, and business workflow automation to streamline watch repair operations and customer communication.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Custom CRM</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Repair Management</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Web Development</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Automation</span>
+              </div>
+              <a href="https://www.goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
+          <!-- Screenshot Preview -->
+          <div class="relative h-64 overflow-hidden bg-charcoal">
+            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">vintageitacademy.in</span>
+              </div>
+              <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Vintage IT Academy Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
+            </div>
+            <img src="screenshort/vintageIT.png" alt="Vintage IT Academy Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <!-- Card Content -->
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">03 / Case Study</span>
+                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
+                  <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Vintage IT Academy</h3>
+              <h4 class="text-sm font-medium text-gray-300 mb-4">Education & Training Platform</h4>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Developed a modern educational platform focused on professional training, course management, and digital branding to help students access quality technical education.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Website Development</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Branding</span>
+                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Education Platform</span>
+              </div>
+              <a href="https://www.vintageitacademy.in" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -407,11 +533,11 @@
   <!-- ========== TOOLS & TECHNOLOGIES (MARQUEE) ========== -->
   <section id="technologies" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5">
     <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
-      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Our Arsenal</span>
-      <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Our Tech Stack</span>
+      <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
         TOOLS & TECHNOLOGIES
       </h2>
-      <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+      <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
         We leverage cutting-edge technologies to deliver robust, scalable, and future-proof solutions.
       </p>
     </div>
@@ -559,11 +685,11 @@
     </div>
   </section>
 
-  <!-- ========== BIG TEXT PARALLAX ========== -->
+  <!-- ========== BIG TEXT SECTION ========== -->
   <section class="py-12 md:py-20 overflow-hidden border-t border-white/5">
-    <div id="big-text" class="whitespace-nowrap">
-      <span class="font-display text-[15vw] font-bold tracking-tighter leading-none" style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
-        INNOVATION — RELIABILITY — SCALE —&nbsp;
+    <div id="big-text" class="whitespace-nowrap text-center">
+      <span class="font-display text-[8vw] md:text-[6vw] font-bold tracking-tighter leading-none" style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
+        INNOVATION — RELIABILITY — SCALE
       </span>
     </div>
   </section>
@@ -574,126 +700,80 @@
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Client Stories</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
-          TESTIMONIALS
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Trusted by Businesses Across Industries</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
+          CLIENT TESTIMONIALS
         </h2>
-        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
-          Don't just take our word for it — hear from the businesses we've transformed.
+        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
+          Here's what our clients say about working with KreviaTech.
         </p>
       </div>
 
       <!-- Testimonial Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-in" id="testimonialCards">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonialCards">
 
         <!-- Testimonial 1 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
           <div class="quote-mark">"</div>
-          <div class="relative z-10">
-            <div class="flex gap-1 mb-4">
+          <div class="relative z-10 pt-4">
+            <div class="flex gap-1 mb-6">
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-400 text-sm leading-relaxed mb-6">"KreviaTech migrated our entire infrastructure to AWS in just 3 weeks with zero downtime. Their team's expertise is unmatched. We've seen a 40% reduction in operational costs."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
-              <div>
-                <div class="text-white text-sm font-semibold">Marcus Chen</div>
-                <div class="text-gray-600 text-xs uppercase tracking-wider">CTO, NovaPay</div>
-              </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech understood our vision from day one. They delivered a fast, modern website that perfectly reflects our brand while creating a seamless experience for our customers. Their attention to detail and commitment to quality made them an outstanding technology partner."</p>
+          </div>
+          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
+            <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <div>
+              <div class="text-white text-sm font-semibold">Management Team</div>
+              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Bombay Delicatessen</div>
             </div>
           </div>
         </div>
 
         <!-- Testimonial 2 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
           <div class="quote-mark">"</div>
-          <div class="relative z-10">
-            <div class="flex gap-1 mb-4">
+          <div class="relative z-10 pt-4">
+            <div class="flex gap-1 mb-6">
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-400 text-sm leading-relaxed mb-6">"The custom ML model they built for our supply chain prediction has been a game-changer. Accuracy improved by 35% and we now forecast demand with confidence."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
-              <div>
-                <div class="text-white text-sm font-semibold">Sarah Mitchell</div>
-                <div class="text-gray-600 text-xs uppercase tracking-wider">VP Engineering, LogiFlow</div>
-              </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"From our customer enquiry system to our repair management workflow, KreviaTech built solutions that genuinely improved how we operate. Their team is responsive, professional, and always focused on solving real business problems."</p>
+          </div>
+          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
+            <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Goldbank Jewellers Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <div>
+              <div class="text-white text-sm font-semibold">Management Team</div>
+              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Goldbank Jewellers</div>
             </div>
           </div>
         </div>
 
         <!-- Testimonial 3 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
           <div class="quote-mark">"</div>
-          <div class="relative z-10">
-            <div class="flex gap-1 mb-4">
+          <div class="relative z-10 pt-4">
+            <div class="flex gap-1 mb-6">
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-400 text-sm leading-relaxed mb-6">"Their managed IT services freed our internal team to focus on product. 24/7 monitoring, instant response times, and they genuinely care about our success."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
-              <div>
-                <div class="text-white text-sm font-semibold">David Okafor</div>
-                <div class="text-gray-600 text-xs uppercase tracking-wider">CEO, HealthBridge</div>
-              </div>
-            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech helped us establish a strong online presence with a professional website that represents our academy perfectly. Their personalized approach, creative thinking, and ongoing support made the entire process smooth and successful."</p>
           </div>
-        </div>
-
-        <!-- Testimonial 4 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative md:col-span-2 lg:col-span-1">
-          <div class="quote-mark">"</div>
-          <div class="relative z-10">
-            <div class="flex gap-1 mb-4">
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star-half-stroke text-acid text-sm"></i>
-            </div>
-            <p class="text-gray-400 text-sm leading-relaxed mb-6">"After a security breach at our previous vendor, KreviaTech hardened our entire stack. Penetration tests now show zero critical vulnerabilities. Peace of mind restored."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
-              <div>
-                <div class="text-white text-sm font-semibold">Elena Rodriguez</div>
-                <div class="text-gray-600 text-xs uppercase tracking-wider">CISO, FinVault</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 5 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative md:col-span-2">
-          <div class="quote-mark">"</div>
-          <div class="relative z-10 flex flex-col md:flex-row md:items-start gap-6">
-            <div class="flex-1">
-              <div class="flex gap-1 mb-4">
-                <i class="fa-solid fa-star text-acid text-sm"></i>
-                <i class="fa-solid fa-star text-acid text-sm"></i>
-                <i class="fa-solid fa-star text-acid text-sm"></i>
-                <i class="fa-solid fa-star text-acid text-sm"></i>
-                <i class="fa-solid fa-star text-acid text-sm"></i>
-              </div>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">"We partnered with KreviaTech to build our SaaS platform from the ground up. From architecture design to frontend polish, they delivered a product that our users love. 10,000+ sign-ups in the first month. Absolutely phenomenal team."</p>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
-              <div>
-                <div class="text-white text-sm font-semibold">James Walker</div>
-                <div class="text-gray-600 text-xs uppercase tracking-wider">Founder, SaaSify</div>
-              </div>
+          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
+            <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Vintage IT Academy Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <div>
+              <div class="text-white text-sm font-semibold">Management Team</div>
+              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Vintage IT Academy</div>
             </div>
           </div>
         </div>
@@ -708,11 +788,11 @@
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Let's Talk</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Let's Talk</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
           HOW TO REACH US
         </h2>
-        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
           Ready to start your next project? Get in touch and let's build something extraordinary together.
         </p>
       </div>
@@ -720,15 +800,26 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
 
         <!-- Contact Info -->
-        <div class="stagger-in" id="contactInfo">
+        <div id="contactInfo">
           <div class="space-y-6">
             <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
               <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-location-dot text-acid"></i>
+                <i class="fa-brands fa-whatsapp text-acid text-2xl"></i>
               </div>
               <div>
-                <h4 class="text-white font-semibold mb-1">Office Location</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">42 Tech Boulevard, Suite 300<br />San Francisco, CA 94105</p>
+                <h4 class="text-white font-semibold mb-1">WhatsApp Direct</h4>
+                <a href="https://wa.me/918638476755" target="_blank" class="text-acid hover:underline font-mono text-sm font-semibold">+91 8638476755</a>
+                <p class="text-gray-400 text-xs mt-1">Chat directly with our tech team on WhatsApp</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe text-acid"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Global Presence</h4>
+                <p class="text-gray-400 text-sm leading-relaxed">Serving businesses & clients across UK, USA & India</p>
               </div>
             </div>
 
@@ -738,66 +829,45 @@
               </div>
               <div>
                 <h4 class="text-white font-semibold mb-1">Email Us</h4>
-                <p class="text-gray-500 text-sm">hello@kreviatech.com</p>
-                <p class="text-gray-500 text-sm">careers@kreviatech.com</p>
-              </div>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
-              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-phone text-acid"></i>
-              </div>
-              <div>
-                <h4 class="text-white font-semibold mb-1">Call Us</h4>
-                <p class="text-gray-500 text-sm">+1 (415) 555-0192</p>
-                <p class="text-gray-500 text-xs text-gray-600 mt-1">Mon–Fri, 9AM–6PM PST</p>
-              </div>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
-              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-clock text-acid"></i>
-              </div>
-              <div>
-                <h4 class="text-white font-semibold mb-1">Response Time</h4>
-                <p class="text-gray-500 text-sm">We typically respond within 2 hours during business hours.</p>
+                <p class="text-gray-400 text-sm">hello@kreviatech.com</p>
+                <p class="text-gray-400 text-sm">contact@kreviatech.com</p>
               </div>
             </div>
           </div>
 
           <!-- Social Links -->
           <div class="mt-10 flex items-center gap-4">
-            <span class="text-xs uppercase tracking-[0.2em] text-gray-600 mr-2">Follow Us</span>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <span class="text-xs uppercase tracking-[0.2em] text-gray-500 mr-2">Follow Us</span>
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-linkedin-in text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-x-twitter text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-github text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-instagram text-sm"></i>
             </a>
           </div>
         </div>
 
         <!-- Contact Form -->
-        <div class="stagger-in" id="contactForm">
+        <div id="contactForm">
           <form id="contactFormEl" class="glass-panel rounded-3xl p-8 md:p-10 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="form-group relative">
                 <input type="text" id="fname" placeholder=" " required
                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="fname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                <label for="fname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                   First Name *
                 </label>
               </div>
               <div class="form-group relative">
                 <input type="text" id="lname" placeholder=" " required
                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="lname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                <label for="lname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                   Last Name *
                 </label>
               </div>
@@ -805,37 +875,36 @@
             <div class="form-group relative">
               <input type="email" id="email" placeholder=" " required
                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-              <label for="email" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+              <label for="email" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                 Email Address *
               </label>
             </div>
             <div class="form-group relative">
-              <select id="service"
-                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-gray-500 text-sm outline-none focus:border-acid/50 transition-colors duration-300 appearance-none cursor-pointer">
-                <option value="" disabled selected>Select a Service</option>
-                <option value="cloud" class="bg-charcoal text-white">Cloud Solutions</option>
-                <option value="security" class="bg-charcoal text-white">Cybersecurity</option>
-                <option value="dev" class="bg-charcoal text-white">Custom Development</option>
-                <option value="ai" class="bg-charcoal text-white">AI & Machine Learning</option>
-                <option value="data" class="bg-charcoal text-white">Data Engineering</option>
-                <option value="managed" class="bg-charcoal text-white">Managed IT Services</option>
-                <option value="other" class="bg-charcoal text-white">Other</option>
+              <select id="service" required
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-gray-400 text-sm outline-none focus:border-acid/50 transition-colors duration-300 appearance-none cursor-pointer">
+                <option value="" disabled selected>Select a Service *</option>
+                <option value="Web & Application Development" class="bg-charcoal text-white">Web & Application Development</option>
+                <option value="Custom Software Development" class="bg-charcoal text-white">Custom Software Development</option>
+                <option value="AI Chatbots & AI Automation" class="bg-charcoal text-white">AI Chatbots & AI Automation</option>
+                <option value="Marketing Automation" class="bg-charcoal text-white">Marketing Automation</option>
+                <option value="UI/UX Design & Branding" class="bg-charcoal text-white">UI/UX Design & Branding</option>
+                <option value="Other" class="bg-charcoal text-white">Other</option>
               </select>
-              <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 text-xs pointer-events-none"></i>
+              <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
             </div>
             <div class="form-group relative">
               <textarea id="message" placeholder=" " rows="4" required
                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300 resize-none"></textarea>
-              <label for="message" class="absolute left-4 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+              <label for="message" class="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                 Tell us about your project *
               </label>
             </div>
             <button type="submit" id="submitBtn"
               class="w-full bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 flex items-center justify-center gap-3">
               <span>Send Message</span>
-              <i class="fa-solid fa-paper-plane"></i>
+              <i class="fa-brands fa-whatsapp text-lg"></i>
             </button>
-            <p class="text-center text-gray-600 text-xs">We'll get back to you within 2 business hours.</p>
+            <p class="text-center text-gray-400 text-xs">Submitting connects directly to WhatsApp (+91 8638476755)</p>
           </form>
         </div>
 
@@ -852,36 +921,36 @@
           <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
             Krevia<span class="text-acid">Tech</span>
           </a>
-          <p class="text-gray-600 text-sm mt-4 leading-relaxed">
-            Engineering digital excellence since 2016. Your trusted IT partner for innovation, security, and scale.
+          <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+            Your reliable technology partner—building custom digital solutions that fit your business, streamline operations, and drive sustainable growth.
           </p>
         </div>
         <!-- Services -->
         <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Services</h4>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Services</h4>
           <ul class="space-y-3">
-            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Cloud Solutions</a></li>
-            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Cybersecurity</a></li>
-            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Custom Development</a></li>
-            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">AI & Machine Learning</a></li>
-            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Data Engineering</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Web & App Development</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Custom Software</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">AI & Automation</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Marketing Automation</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">UI/UX Design</a></li>
           </ul>
         </div>
         <!-- Company -->
         <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Company</h4>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Company</h4>
           <ul class="space-y-3">
-            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">About Us</a></li>
-            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Careers</a></li>
-            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Case Studies</a></li>
-            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Blog</a></li>
-            <li><a href="#contact" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
+            <li><a href="#about" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">About Us</a></li>
+            <li><a href="#projects" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Projects</a></li>
+            <li><a href="#technologies" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Tech Stack</a></li>
+            <li><a href="#testimonials" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Testimonials</a></li>
+            <li><a href="#contact" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
           </ul>
         </div>
         <!-- Newsletter -->
         <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Stay Updated</h4>
-          <p class="text-gray-600 text-sm mb-4">Get tech insights delivered to your inbox.</p>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Stay Updated</h4>
+          <p class="text-gray-400 text-sm mb-4">Get tech insights delivered to your inbox.</p>
           <form id="newsletterForm" class="flex gap-2">
             <input type="email" placeholder="your@email.com" required
               class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
@@ -894,11 +963,11 @@
 
       <!-- Bottom Bar -->
       <div class="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-gray-700 text-xs">© 2025 KreviaTech. All rights reserved.</p>
+        <p class="text-gray-500 text-xs">© 2026 KreviaTech. All rights reserved.</p>
         <div class="flex items-center gap-6">
-          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Privacy Policy</a>
-          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Terms of Service</a>
-          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Sitemap</a>
+          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Privacy Policy</a>
+          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Terms of Service</a>
+          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Sitemap</a>
         </div>
       </div>
     </div>
@@ -911,86 +980,7 @@
   </div>
 
   <!-- ========== SCRIPTS ========== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-
   <script>
-    // ===== Lenis Smooth Scroll =====
-    const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-
-    // Sync Lenis with ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-
-    // ===== GSAP & ScrollTrigger =====
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero Animations
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .to('.hero-tag', { opacity: 1, y: 0, duration: 0.8, delay: 0.3 })
-      .from('.hero-title span', { opacity: 0, y: 100, rotateX: -40, stagger: 0.12, duration: 1 }, '-=0.4')
-      .to('.hero-desc', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-      .to('.hero-btns', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
-      .to('.hero-scroll', { opacity: 1, duration: 1 }, '-=0.3');
-
-    // Section Headers
-    gsap.utils.toArray('.section-tag').forEach(tag => {
-      gsap.to(tag, { opacity: 1, y: 0, duration: 0.6, scrollTrigger: { trigger: tag, start: 'top 85%', toggleActions: 'play none none none' } });
-    });
-    gsap.utils.toArray('.section-title').forEach(title => {
-      gsap.to(title, { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: title, start: 'top 85%', toggleActions: 'play none none none' } });
-    });
-    gsap.utils.toArray('.section-desc').forEach(desc => {
-      gsap.to(desc, { opacity: 1, y: 0, duration: 0.8, delay: 0.2, scrollTrigger: { trigger: desc, start: 'top 85%', toggleActions: 'play none none none' } });
-    });
-
-    // Staggered Card Animations
-    gsap.utils.toArray('.stagger-in').forEach(container => {
-      gsap.to(container.children, {
-        opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: container, start: 'top 80%', toggleActions: 'play none none none' }
-      });
-    });
-
-    // Stats Counter Animation
-    gsap.utils.toArray('.counter').forEach(counter => {
-      const target = parseInt(counter.dataset.target);
-      const obj = { val: 0 };
-      gsap.to(obj, {
-        val: target, duration: 2, ease: 'power2.out',
-        scrollTrigger: { trigger: counter, start: 'top 85%', toggleActions: 'play none none none' },
-        onUpdate: () => { counter.textContent = Math.round(obj.val) + (target === 98 ? '%' : '+'); }
-      });
-    });
-
-    // Big Text Parallax
-    gsap.fromTo('#big-text', { xPercent: 15 }, {
-      xPercent: -25, ease: 'none',
-      scrollTrigger: { trigger: '#big-text', start: 'top bottom', end: 'bottom top', scrub: 1 }
-    });
-
-    // ===== NAVBAR SCROLL EFFECT =====
-    const navbar = document.getElementById('navbar');
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const current = window.scrollY;
-      if (current > 100) {
-        navbar.style.background = 'rgba(5,5,5,0.85)';
-        navbar.style.backdropFilter = 'blur(12px)';
-        navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
-      } else {
-        navbar.style.background = 'transparent';
-        navbar.style.backdropFilter = 'none';
-        navbar.style.borderBottom = 'none';
-      }
-      lastScroll = current;
-    });
-
     // ===== MOBILE MENU =====
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -1055,29 +1045,41 @@
       });
     });
 
-    // Initialize first dot
     dots[0].style.width = '2rem';
     startCarousel();
 
-    // ===== CONTACT FORM =====
+    // ===== CONTACT FORM TO WHATSAPP (+91 8638476755) =====
     document.getElementById('contactFormEl').addEventListener('submit', function(e) {
       e.preventDefault();
+      
+      const fname = document.getElementById('fname').value.trim();
+      const lname = document.getElementById('lname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const serviceSelect = document.getElementById('service');
+      const serviceText = serviceSelect.value || (serviceSelect.options[serviceSelect.selectedIndex] ? serviceSelect.options[serviceSelect.selectedIndex].text : 'Not Specified');
+      const message = document.getElementById('message').value.trim();
+
+      const waNumber = '918638476755';
+      const waMessage = `*New Website Enquiry — KreviaTech*\n\n` +
+                        `*First Name:* ${fname}\n` +
+                        `*Last Name:* ${lname}\n` +
+                        `*Email Address:* ${email}\n` +
+                        `*Service Selected:* ${serviceText}\n\n` +
+                        `*Project Details:* ${message}`;
+
+      const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent(waMessage)}`;
+
       const btn = document.getElementById('submitBtn');
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+      btn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i> Opening WhatsApp...';
       btn.disabled = true;
 
       setTimeout(() => {
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
-        btn.style.background = '#22c55e';
-        showToast('Message sent successfully! We\'ll be in touch soon.');
+        window.open(waUrl, '_blank');
+        showToast('Opening WhatsApp with your enquiry...');
+        btn.innerHTML = '<span>Send Message</span><i class="fa-brands fa-whatsapp text-lg"></i>';
+        btn.disabled = false;
         this.reset();
-
-        setTimeout(() => {
-          btn.innerHTML = '<span>Send Message</span><i class="fa-solid fa-paper-plane"></i>';
-          btn.style.background = '';
-          btn.disabled = false;
-        }, 3000);
-      }, 1500);
+      }, 600);
     });
 
     // ===== NEWSLETTER FORM =====
@@ -1147,14 +1149,12 @@
       }
     }
 
-    // Apply scramble to service card titles on hover
     document.querySelectorAll('.service-card h3').forEach(h3 => {
       const fx = new TextScramble(h3);
       const original = h3.textContent;
       h3.addEventListener('mouseenter', () => fx.setText(original));
     });
 
-    // ===== Select styling fix =====
     document.getElementById('service').addEventListener('change', function() {
       if (this.value) {
         this.style.color = '#E1E1E1';
