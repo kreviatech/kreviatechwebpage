@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KreviaTech — IT Services & Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#050505', charcoal: '#0F1115', acid: '#CCFF00', silver: '#E1E1E1', glass: 'rgba(255,255,255,0.05)' },
+          fontFamily: { sans: ['Space Grotesk', 'sans-serif'], display: ['Syncopate', 'sans-serif'] },
+          dropShadow: { neon: '0 0 5px rgba(204,255,0,0.5)' },
+          clipPath: { slant: 'polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #050505; color: #E1E1E1; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+
+    /* Noise Overlay */
+    .noise-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity: 0.04; pointer-events: none; z-index: 9000;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #9ca3af 50%, #111827 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Neon Hover Card */
+    .neon-hover {
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+    .neon-hover:hover {
+      box-shadow: 0 0 20px rgba(204,255,0,0.15);
+      border-color: rgba(204,255,0,0.4);
+      transform: translateY(-4px);
+    }
+
+    /* Glass Panel */
+    .glass-panel {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex; width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-reverse .marquee-track {
+      animation: marquee-reverse 35s linear infinite;
+    }
+    .marquee-reverse .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee-reverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Carousel */
+    .carousel-slide {
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .carousel-slide.active { opacity: 1; }
+
+    /* Image Styles */
+    .carousel-img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.35) contrast(1.15);
+      transform: scale(1.1);
+      transition: transform 8s ease-out;
+    }
+    .carousel-slide.active .carousel-img { transform: scale(1); }
+
+    /* Accordion */
+    .accordion-content {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease-in-out, padding 0.3s ease;
+    }
+    .accordion-content.open { max-height: 300px; }
+
+    /* Button Slide Effect */
+    .btn-slide { position: relative; overflow: hidden; z-index: 1; }
+    .btn-slide::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: #CCFF00; transform: translateY(100%);
+      transition: transform 0.3s ease; z-index: -1;
+    }
+    .btn-slide:hover::before { transform: translateY(0); }
+    .btn-slide:hover { color: #050505; }
+
+    /* Stagger children */
+    .stagger-in > * { opacity: 0; transform: translateY(30px); }
+
+    /* Counter animation */
+    .counter { font-variant-numeric: tabular-nums; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
+      padding: 1rem 1.5rem; border-radius: 0.75rem;
+      background: #111318; border: 1px solid rgba(204,255,0,0.3);
+      color: #CCFF00; font-size: 0.875rem;
+      transform: translateY(120%); opacity: 0;
+      transition: all 0.4s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
+
+    /* Floating label */
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label,
+    .form-group textarea:focus ~ label,
+    .form-group textarea:not(:placeholder-shown) ~ label {
+      transform: translateY(-1.75rem) scale(0.8);
+      color: #CCFF00;
+    }
+
+    /* Ambient glow */
+    .ambient-glow {
+      width: 600px; height: 600px; border-radius: 50%;
+      background: #CCFF00; filter: blur(150px); opacity: 0.05;
+      position: absolute; pointer-events: none;
+    }
+
+    /* Testimonial quote */
+    .quote-mark {
+      font-size: 6rem; line-height: 1; color: rgba(204,255,0,0.15);
+      font-family: Georgia, serif; position: absolute; top: -1rem; left: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .quote-mark { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[100] transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
+        Krevia<span class="text-acid">Tech</span>
+      </a>
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Services</a>
+        <a href="#technologies" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Tech Stack</a>
+        <a href="#testimonials" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Testimonials</a>
+        <a href="#contact" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Contact</a>
+        <a href="#contact" class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold">
+          Get Started
+        </a>
+      </div>
+      <!-- Mobile Toggle -->
+      <button id="menuToggle" class="md:hidden text-white text-2xl z-[110]">
+        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden fixed inset-0 bg-obsidian/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500">
+      <a href="#services" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Services</a>
+      <a href="#technologies" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Tech Stack</a>
+      <a href="#testimonials" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Testimonials</a>
+      <a href="#contact" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Contact</a>
+      <a href="#contact" class="mt-4 btn-slide border border-acid text-acid text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-full font-bold">
+        Get Started
+      </a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO CAROUSEL ========== -->
+  <section id="hero" class="relative h-screen overflow-hidden">
+    <!-- Slides -->
+    <div class="carousel-slide active">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Tech Network" class="carousel-img" />
+    </div>
+    <div class="carousel-slide">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80" alt="Circuit Board" class="carousel-img" />
+    </div>
+    <div class="carousel-slide">
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80" alt="Server Room" class="carousel-img" />
+    </div>
+    <div class="carousel-slide">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80" alt="Team Working" class="carousel-img" />
+    </div>
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 to-transparent z-10"></div>
+
+    <!-- Content -->
+    <div class="relative z-20 h-full flex flex-col justify-end pb-24 md:pb-32 px-6 max-w-7xl mx-auto">
+      <div class="max-w-4xl">
+        <div class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm bg-white/5 opacity-0">
+          <span class="w-2 h-2 bg-acid rounded-full animate-pulse"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-gray-400">IT Solutions Partner</span>
+        </div>
+        <h1 class="hero-title font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-6">
+          <span class="gradient-text block">WE BUILD</span>
+          <span class="text-acid block">DIGITAL</span>
+          <span class="gradient-text block">FUTURES</span>
+        </h1>
+        <p class="hero-desc text-gray-400 text-lg md:text-xl max-w-xl mb-10 leading-relaxed opacity-0">
+          Enterprise-grade IT services, cloud solutions, and digital transformation — engineered for scale.
+        </p>
+        <div class="hero-btns flex flex-wrap gap-4 opacity-0">
+          <a href="#services" class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold inline-flex items-center gap-3">
+            Explore Services <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <a href="#contact" class="bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-3">
+            Start a Project <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="absolute bottom-8 right-6 md:right-12 z-20 flex items-center gap-3">
+        <button class="carousel-dot w-8 h-1 rounded-full bg-acid transition-all duration-300" data-slide="0"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="1"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="2"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="3"></button>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-0 hero-scroll">
+      <span class="text-[0.6rem] uppercase tracking-[0.3em] text-gray-500">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-acid/50 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="relative border-y border-white/5 bg-charcoal/50">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="stat-item">
+        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="150">0</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Projects Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="98">0</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Client Retention %</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="40">0</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Team Experts</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl md:text-4xl font-bold text-white counter" data-target="8">0</div>
+        <div class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2">Years Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES SECTION ========== -->
+  <section id="services" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="ambient-glow top-0 -right-40"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 md:mb-20">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">What We Do</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+          OUR SERVICES
+        </h2>
+        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+          Comprehensive IT solutions tailored to accelerate your business growth and digital transformation.
+        </p>
+      </div>
+
+      <!-- Service Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-in" id="serviceCards">
+
+        <!-- Card 1 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-cloud text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Cloud Solutions</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">AWS, Azure & GCP infrastructure design, migration, and management with 99.9% uptime guarantees.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">AWS</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Azure</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">GCP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-shield-halved text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Cybersecurity</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">End-to-end security audits, penetration testing, SIEM implementation, and 24/7 threat monitoring.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SOC</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SIEM</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Pentest</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-code text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Custom Development</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">Full-stack web & mobile applications built with modern architectures, microservices, and CI/CD pipelines.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">React</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Node.js</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Flutter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-brain text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">AI & Machine Learning</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">Intelligent automation, predictive analytics, NLP solutions, and custom ML model training & deployment.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">TensorFlow</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">PyTorch</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">LLM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-database text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Data Engineering</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">Data pipeline architecture, real-time analytics, data warehousing, and business intelligence dashboards.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Spark</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Kafka</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">Snowflake</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+              <i class="fa-solid fa-headset text-acid text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Managed IT Services</h3>
+            <p class="text-gray-500 leading-relaxed text-sm mb-6">24/7 infrastructure monitoring, helpdesk support, patch management, and proactive maintenance.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">ITIL</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">SLA</span>
+              <span class="text-[0.65rem] uppercase tracking-wider text-gray-600 border border-white/10 rounded-full px-3 py-1">24/7</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TOOLS & TECHNOLOGIES (MARQUEE) ========== -->
+  <section id="technologies" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
+      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Our Arsenal</span>
+      <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+        TOOLS & TECHNOLOGIES
+      </h2>
+      <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+        We leverage cutting-edge technologies to deliver robust, scalable, and future-proof solutions.
+      </p>
+    </div>
+
+    <!-- Marquee Row 1 -->
+    <div class="mb-6 overflow-hidden">
+      <div class="marquee-track">
+        <div class="flex items-center gap-12 px-6">
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+          </div>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="flex items-center gap-12 px-6">
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee Row 2 (Reverse) -->
+    <div class="marquee-reverse overflow-hidden">
+      <div class="marquee-track">
+        <div class="flex items-center gap-12 px-6">
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+          </div>
+        </div>
+        <!-- Duplicate -->
+        <div class="flex items-center gap-12 px-6">
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+          </div>
+          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BIG TEXT PARALLAX ========== -->
+  <section class="py-12 md:py-20 overflow-hidden border-t border-white/5">
+    <div id="big-text" class="whitespace-nowrap">
+      <span class="font-display text-[15vw] font-bold tracking-tighter leading-none" style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
+        INNOVATION — RELIABILITY — SCALE —&nbsp;
+      </span>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="ambient-glow -bottom-40 -left-40"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 md:mb-20">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Client Stories</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+          TESTIMONIALS
+        </h2>
+        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+          Don't just take our word for it — hear from the businesses we've transformed.
+        </p>
+      </div>
+
+      <!-- Testimonial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-in" id="testimonialCards">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+          <div class="quote-mark">"</div>
+          <div class="relative z-10">
+            <div class="flex gap-1 mb-4">
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">"KreviaTech migrated our entire infrastructure to AWS in just 3 weeks with zero downtime. Their team's expertise is unmatched. We've seen a 40% reduction in operational costs."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
+              <div>
+                <div class="text-white text-sm font-semibold">Marcus Chen</div>
+                <div class="text-gray-600 text-xs uppercase tracking-wider">CTO, NovaPay</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+          <div class="quote-mark">"</div>
+          <div class="relative z-10">
+            <div class="flex gap-1 mb-4">
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">"The custom ML model they built for our supply chain prediction has been a game-changer. Accuracy improved by 35% and we now forecast demand with confidence."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
+              <div>
+                <div class="text-white text-sm font-semibold">Sarah Mitchell</div>
+                <div class="text-gray-600 text-xs uppercase tracking-wider">VP Engineering, LogiFlow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative">
+          <div class="quote-mark">"</div>
+          <div class="relative z-10">
+            <div class="flex gap-1 mb-4">
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">"Their managed IT services freed our internal team to focus on product. 24/7 monitoring, instant response times, and they genuinely care about our success."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
+              <div>
+                <div class="text-white text-sm font-semibold">David Okafor</div>
+                <div class="text-gray-600 text-xs uppercase tracking-wider">CEO, HealthBridge</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative md:col-span-2 lg:col-span-1">
+          <div class="quote-mark">"</div>
+          <div class="relative z-10">
+            <div class="flex gap-1 mb-4">
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star text-acid text-sm"></i>
+              <i class="fa-solid fa-star-half-stroke text-acid text-sm"></i>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">"After a security breach at our previous vendor, KreviaTech hardened our entire stack. Penetration tests now show zero critical vulnerabilities. Peace of mind restored."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
+              <div>
+                <div class="text-white text-sm font-semibold">Elena Rodriguez</div>
+                <div class="text-gray-600 text-xs uppercase tracking-wider">CISO, FinVault</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative md:col-span-2">
+          <div class="quote-mark">"</div>
+          <div class="relative z-10 flex flex-col md:flex-row md:items-start gap-6">
+            <div class="flex-1">
+              <div class="flex gap-1 mb-4">
+                <i class="fa-solid fa-star text-acid text-sm"></i>
+                <i class="fa-solid fa-star text-acid text-sm"></i>
+                <i class="fa-solid fa-star text-acid text-sm"></i>
+                <i class="fa-solid fa-star text-acid text-sm"></i>
+                <i class="fa-solid fa-star text-acid text-sm"></i>
+              </div>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">"We partnered with KreviaTech to build our SaaS platform from the ground up. From architecture design to frontend polish, they delivered a product that our users love. 10,000+ sign-ups in the first month. Absolutely phenomenal team."</p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="Client" class="w-12 h-12 rounded-full object-cover border-2 border-acid/30" />
+              <div>
+                <div class="text-white text-sm font-semibold">James Walker</div>
+                <div class="text-gray-600 text-xs uppercase tracking-wider">Founder, SaaSify</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW TO REACH US ========== -->
+  <section id="contact" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5">
+    <div class="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 md:mb-20">
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4 opacity-0">Let's Talk</span>
+        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text opacity-0">
+          HOW TO REACH US
+        </h2>
+        <p class="section-desc text-gray-500 mt-6 max-w-2xl mx-auto text-lg opacity-0">
+          Ready to start your next project? Get in touch and let's build something extraordinary together.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+
+        <!-- Contact Info -->
+        <div class="stagger-in" id="contactInfo">
+          <div class="space-y-6">
+            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-acid"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Office Location</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">42 Tech Boulevard, Suite 300<br />San Francisco, CA 94105</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope text-acid"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Email Us</h4>
+                <p class="text-gray-500 text-sm">hello@kreviatech.com</p>
+                <p class="text-gray-500 text-sm">careers@kreviatech.com</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone text-acid"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Call Us</h4>
+                <p class="text-gray-500 text-sm">+1 (415) 555-0192</p>
+                <p class="text-gray-500 text-xs text-gray-600 mt-1">Mon–Fri, 9AM–6PM PST</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-clock text-acid"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Response Time</h4>
+                <p class="text-gray-500 text-sm">We typically respond within 2 hours during business hours.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="mt-10 flex items-center gap-4">
+            <span class="text-xs uppercase tracking-[0.2em] text-gray-600 mr-2">Follow Us</span>
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+              <i class="fa-brands fa-linkedin-in text-sm"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+              <i class="fa-brands fa-x-twitter text-sm"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+              <i class="fa-brands fa-github text-sm"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:text-acid hover:border-acid/40 transition-all duration-300">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="stagger-in" id="contactForm">
+          <form id="contactFormEl" class="glass-panel rounded-3xl p-8 md:p-10 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="form-group relative">
+                <input type="text" id="fname" placeholder=" " required
+                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
+                <label for="fname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                  First Name *
+                </label>
+              </div>
+              <div class="form-group relative">
+                <input type="text" id="lname" placeholder=" " required
+                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
+                <label for="lname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                  Last Name *
+                </label>
+              </div>
+            </div>
+            <div class="form-group relative">
+              <input type="email" id="email" placeholder=" " required
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
+              <label for="email" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                Email Address *
+              </label>
+            </div>
+            <div class="form-group relative">
+              <select id="service"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-gray-500 text-sm outline-none focus:border-acid/50 transition-colors duration-300 appearance-none cursor-pointer">
+                <option value="" disabled selected>Select a Service</option>
+                <option value="cloud" class="bg-charcoal text-white">Cloud Solutions</option>
+                <option value="security" class="bg-charcoal text-white">Cybersecurity</option>
+                <option value="dev" class="bg-charcoal text-white">Custom Development</option>
+                <option value="ai" class="bg-charcoal text-white">AI & Machine Learning</option>
+                <option value="data" class="bg-charcoal text-white">Data Engineering</option>
+                <option value="managed" class="bg-charcoal text-white">Managed IT Services</option>
+                <option value="other" class="bg-charcoal text-white">Other</option>
+              </select>
+              <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 text-xs pointer-events-none"></i>
+            </div>
+            <div class="form-group relative">
+              <textarea id="message" placeholder=" " rows="4" required
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300 resize-none"></textarea>
+              <label for="message" class="absolute left-4 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none">
+                Tell us about your project *
+              </label>
+            </div>
+            <button type="submit" id="submitBtn"
+              class="w-full bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 flex items-center justify-center gap-3">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="text-center text-gray-600 text-xs">We'll get back to you within 2 business hours.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="border-t border-white/5 bg-charcoal/30">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
+            Krevia<span class="text-acid">Tech</span>
+          </a>
+          <p class="text-gray-600 text-sm mt-4 leading-relaxed">
+            Engineering digital excellence since 2016. Your trusted IT partner for innovation, security, and scale.
+          </p>
+        </div>
+        <!-- Services -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Cloud Solutions</a></li>
+            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Cybersecurity</a></li>
+            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Custom Development</a></li>
+            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">AI & Machine Learning</a></li>
+            <li><a href="#services" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Data Engineering</a></li>
+          </ul>
+        </div>
+        <!-- Company -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">About Us</a></li>
+            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Careers</a></li>
+            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Case Studies</a></li>
+            <li><a href="#" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Blog</a></li>
+            <li><a href="#contact" class="text-gray-600 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
+          </ul>
+        </div>
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold mb-5">Stay Updated</h4>
+          <p class="text-gray-600 text-sm mb-4">Get tech insights delivered to your inbox.</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input type="email" placeholder="your@email.com" required
+              class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
+            <button type="submit" class="bg-acid text-obsidian px-4 py-3 rounded-full font-bold hover:bg-white transition-colors duration-300">
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-700 text-xs">© 2025 KreviaTech. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Privacy Policy</a>
+          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Terms of Service</a>
+          <a href="#" class="text-gray-700 text-xs hover:text-acid transition-colors duration-150">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-check-circle mr-2"></i>
+    <span id="toastMsg">Message sent successfully!</span>
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+  <script>
+    // ===== Lenis Smooth Scroll =====
+    const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    // Sync Lenis with ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ===== GSAP & ScrollTrigger =====
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Animations
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .to('.hero-tag', { opacity: 1, y: 0, duration: 0.8, delay: 0.3 })
+      .from('.hero-title span', { opacity: 0, y: 100, rotateX: -40, stagger: 0.12, duration: 1 }, '-=0.4')
+      .to('.hero-desc', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+      .to('.hero-btns', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
+      .to('.hero-scroll', { opacity: 1, duration: 1 }, '-=0.3');
+
+    // Section Headers
+    gsap.utils.toArray('.section-tag').forEach(tag => {
+      gsap.to(tag, { opacity: 1, y: 0, duration: 0.6, scrollTrigger: { trigger: tag, start: 'top 85%', toggleActions: 'play none none none' } });
+    });
+    gsap.utils.toArray('.section-title').forEach(title => {
+      gsap.to(title, { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: title, start: 'top 85%', toggleActions: 'play none none none' } });
+    });
+    gsap.utils.toArray('.section-desc').forEach(desc => {
+      gsap.to(desc, { opacity: 1, y: 0, duration: 0.8, delay: 0.2, scrollTrigger: { trigger: desc, start: 'top 85%', toggleActions: 'play none none none' } });
+    });
+
+    // Staggered Card Animations
+    gsap.utils.toArray('.stagger-in').forEach(container => {
+      gsap.to(container.children, {
+        opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: container, start: 'top 80%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // Stats Counter Animation
+    gsap.utils.toArray('.counter').forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target, duration: 2, ease: 'power2.out',
+        scrollTrigger: { trigger: counter, start: 'top 85%', toggleActions: 'play none none none' },
+        onUpdate: () => { counter.textContent = Math.round(obj.val) + (target === 98 ? '%' : '+'); }
+      });
+    });
+
+    // Big Text Parallax
+    gsap.fromTo('#big-text', { xPercent: 15 }, {
+      xPercent: -25, ease: 'none',
+      scrollTrigger: { trigger: '#big-text', start: 'top bottom', end: 'bottom top', scrub: 1 }
+    });
+
+    // ===== NAVBAR SCROLL EFFECT =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > 100) {
+        navbar.style.background = 'rgba(5,5,5,0.85)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = 'none';
+      }
+      lastScroll = current;
+    });
+
+    // ===== MOBILE MENU =====
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.style.transform = 'translateX(0)';
+        menuIcon.className = 'fa-solid fa-xmark';
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileMenu.style.transform = 'translateX(100%)';
+        menuIcon.className = 'fa-solid fa-bars';
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.style.transform = 'translateX(100%)';
+        menuIcon.className = 'fa-solid fa-bars';
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ===== HERO CAROUSEL =====
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let currentSlide = 0;
+    let carouselInterval;
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('bg-acid');
+      dots[currentSlide].classList.add('bg-white/30');
+      dots[currentSlide].style.width = '1rem';
+
+      currentSlide = index;
+
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('bg-acid');
+      dots[currentSlide].classList.remove('bg-white/30');
+      dots[currentSlide].style.width = '2rem';
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function startCarousel() {
+      carouselInterval = setInterval(nextSlide, 5000);
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(carouselInterval);
+        goToSlide(parseInt(dot.dataset.slide));
+        startCarousel();
+      });
+    });
+
+    // Initialize first dot
+    dots[0].style.width = '2rem';
+    startCarousel();
+
+    // ===== CONTACT FORM =====
+    document.getElementById('contactFormEl').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
+        btn.style.background = '#22c55e';
+        showToast('Message sent successfully! We\'ll be in touch soon.');
+        this.reset();
+
+        setTimeout(() => {
+          btn.innerHTML = '<span>Send Message</span><i class="fa-solid fa-paper-plane"></i>';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3000);
+      }, 1500);
+    });
+
+    // ===== NEWSLETTER FORM =====
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showToast('Subscribed! Welcome to the KreviaTech newsletter.');
+      this.reset();
+    });
+
+    // ===== TOAST =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // ===== TEXT SCRAMBLE on Service Cards =====
+    class TextScramble {
+      constructor(el) {
+        this.el = el;
+        this.chars = '!<>-_\\/[]{}—=+*^?#________';
+        this.update = this.update.bind(this);
+      }
+      setText(newText) {
+        const oldText = this.el.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        const promise = new Promise(resolve => this.resolve = resolve);
+        this.queue = [];
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || '';
+          const to = newText[i] || '';
+          const start = Math.floor(Math.random() * 40);
+          const end = start + Math.floor(Math.random() * 40);
+          this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+        return promise;
+      }
+      update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i];
+          if (this.frame >= end) {
+            complete++;
+            output += to;
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.chars[Math.floor(Math.random() * this.chars.length)];
+              this.queue[i].char = char;
+            }
+            output += `<span class="text-acid/40">${char}</span>`;
+          } else {
+            output += from;
+          }
+        }
+        this.el.innerHTML = output;
+        if (complete === this.queue.length) {
+          this.resolve();
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update);
+          this.frame++;
+        }
+      }
+    }
+
+    // Apply scramble to service card titles on hover
+    document.querySelectorAll('.service-card h3').forEach(h3 => {
+      const fx = new TextScramble(h3);
+      const original = h3.textContent;
+      h3.addEventListener('mouseenter', () => fx.setText(original));
+    });
+
+    // ===== Select styling fix =====
+    document.getElementById('service').addEventListener('change', function() {
+      if (this.value) {
+        this.style.color = '#E1E1E1';
+      }
+    });
+  </script>
+
+</body>
+</html>
