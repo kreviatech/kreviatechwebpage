@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script>
     tailwind.config = {
@@ -22,21 +25,41 @@
     }
   </script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: auto; }
-    body { background: #050505; color: #E1E1E1; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      background: #050505;
+      color: #E1E1E1;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
 
     /* Noise Overlay */
     .noise-overlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-      opacity: 0.04; pointer-events: none; z-index: 9000;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 9000;
     }
 
     /* Gradient Text */
     .gradient-text {
       background: linear-gradient(to bottom, #FFFFFF 0%, #9ca3af 50%, #111827 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
@@ -44,109 +67,194 @@
     .neon-hover {
       transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
     }
+
     .neon-hover:hover {
-      box-shadow: 0 0 20px rgba(204,255,0,0.15);
-      border-color: rgba(204,255,0,0.4);
+      box-shadow: 0 0 20px rgba(204, 255, 0, 0.15);
+      border-color: rgba(204, 255, 0, 0.4);
       transform: translateY(-4px);
     }
 
     /* Glass Panel */
     .glass-panel {
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Marquee */
     .marquee-track {
-      display: flex; width: max-content;
+      display: flex;
+      width: max-content;
       animation: marquee 30s linear infinite;
     }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
     }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
     .marquee-reverse .marquee-track {
       animation: marquee-reverse 35s linear infinite;
     }
-    .marquee-reverse .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-reverse .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
     @keyframes marquee-reverse {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
     }
 
     /* Carousel */
     .carousel-slide {
-      position: absolute; inset: 0; opacity: 0;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
       transition: opacity 1s ease-in-out;
     }
-    .carousel-slide.active { opacity: 1; }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
 
     /* Image Styles */
     .carousel-img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       filter: brightness(0.35) contrast(1.15);
       transform: scale(1);
     }
 
     /* Button Slide Effect */
-    .btn-slide { position: relative; overflow: hidden; z-index: 1; }
-    .btn-slide::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: #CCFF00; transform: translateY(100%);
-      transition: transform 0.3s ease; z-index: -1;
+    .btn-slide {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
     }
-    .btn-slide:hover::before { transform: translateY(0); }
-    .btn-slide:hover { color: #050505; }
+
+    .btn-slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #CCFF00;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-slide:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn-slide:hover {
+      color: #050505;
+    }
 
     /* Counter */
-    .counter { font-variant-numeric: tabular-nums; }
+    .counter {
+      font-variant-numeric: tabular-nums;
+    }
 
     /* Toast */
     .toast {
-      position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
-      padding: 1rem 1.5rem; border-radius: 0.75rem;
-      background: #111318; border: 1px solid rgba(204,255,0,0.3);
-      color: #CCFF00; font-size: 0.875rem;
-      transform: translateY(120%); opacity: 0;
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10000;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      background: #111318;
+      border: 1px solid rgba(204, 255, 0, 0.3);
+      color: #CCFF00;
+      font-size: 0.875rem;
+      transform: translateY(120%);
+      opacity: 0;
       transition: all 0.4s ease;
     }
-    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
     /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #CCFF00;
+    }
 
     /* Floating label */
-    .form-group input:focus ~ label,
-    .form-group input:not(:placeholder-shown) ~ label,
-    .form-group textarea:focus ~ label,
-    .form-group textarea:not(:placeholder-shown) ~ label {
+    .form-group input:focus~label,
+    .form-group input:not(:placeholder-shown)~label,
+    .form-group textarea:focus~label,
+    .form-group textarea:not(:placeholder-shown)~label {
       transform: translateY(-1.75rem) scale(0.8);
       color: #CCFF00;
     }
 
     /* Ambient glow */
     .ambient-glow {
-      width: 600px; height: 600px; border-radius: 50%;
-      background: #CCFF00; filter: blur(150px); opacity: 0.05;
-      position: absolute; pointer-events: none;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: #CCFF00;
+      filter: blur(150px);
+      opacity: 0.05;
+      position: absolute;
+      pointer-events: none;
     }
 
     /* Testimonial quote */
     .quote-mark {
-      font-size: 6rem; line-height: 1; color: rgba(204,255,0,0.15);
-      font-family: Georgia, serif; position: absolute; top: -1rem; left: 1rem;
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(204, 255, 0, 0.15);
+      font-family: Georgia, serif;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
     }
 
     @media (max-width: 768px) {
-      .quote-mark { font-size: 4rem; }
+      .quote-mark {
+        font-size: 4rem;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Noise Overlay -->
@@ -160,13 +268,22 @@
       </a>
       <!-- Desktop Menu -->
       <div class="hidden md:flex items-center gap-8">
-        <a href="#about" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">About Us</a>
-        <a href="#services" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Services</a>
-        <a href="#projects" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Projects</a>
-        <a href="#technologies" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Tech Stack</a>
-        <a href="#testimonials" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Testimonials</a>
-        <a href="#contact" class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Contact</a>
-        <a href="#contact" class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold">
+        <a href="#about"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">About
+          Us</a>
+        <a href="#services"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Services</a>
+        <a href="#projects"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Projects</a>
+        <a href="#technologies"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Tech
+          Stack</a>
+        <a href="#testimonials"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Testimonials</a>
+        <a href="#contact"
+          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Contact</a>
+        <a href="#contact"
+          class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold">
           Get Started
         </a>
       </div>
@@ -176,14 +293,24 @@
       </button>
     </div>
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="md:hidden fixed inset-0 bg-obsidian/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500">
-      <a href="#about" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">About Us</a>
-      <a href="#services" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Services</a>
-      <a href="#projects" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Projects</a>
-      <a href="#technologies" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Tech Stack</a>
-      <a href="#testimonials" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Testimonials</a>
-      <a href="#contact" class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Contact</a>
-      <a href="#contact" class="mt-4 btn-slide border border-acid text-acid text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-full font-bold">
+    <div id="mobileMenu"
+      class="md:hidden fixed inset-0 bg-obsidian/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500">
+      <a href="#about"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">About
+        Us</a>
+      <a href="#services"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Services</a>
+      <a href="#projects"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Projects</a>
+      <a href="#technologies"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Tech
+        Stack</a>
+      <a href="#testimonials"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Testimonials</a>
+      <a href="#contact"
+        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Contact</a>
+      <a href="#contact"
+        class="mt-4 btn-slide border border-acid text-acid text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-full font-bold">
         Get Started
       </a>
     </div>
@@ -193,16 +320,20 @@
   <section id="hero" class="relative h-screen overflow-hidden">
     <!-- Slides -->
     <div class="carousel-slide active">
-      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Tech Network" class="carousel-img" />
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Tech Network"
+        class="carousel-img" />
     </div>
     <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80" alt="Circuit Board" class="carousel-img" />
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80" alt="Circuit Board"
+        class="carousel-img" />
     </div>
     <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80" alt="Server Room" class="carousel-img" />
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80" alt="Server Room"
+        class="carousel-img" />
     </div>
     <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80" alt="Team Working" class="carousel-img" />
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80" alt="Team Working"
+        class="carousel-img" />
     </div>
 
     <!-- Gradient Overlay -->
@@ -212,23 +343,28 @@
     <!-- Content -->
     <div class="relative z-20 h-full flex flex-col justify-end pb-24 md:pb-32 px-6 max-w-7xl mx-auto">
       <div class="max-w-4xl">
-        <div class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm bg-white/5">
+        <div
+          class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm bg-white/5">
           <span class="w-2 h-2 bg-acid rounded-full animate-pulse"></span>
           <span class="text-xs uppercase tracking-[0.3em] text-gray-400">Reliable Technology Partner</span>
         </div>
-        <h1 class="hero-title font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-6">
+        <h1
+          class="hero-title font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tighter mb-6">
           <span class="gradient-text block">WE BUILD</span>
           <span class="text-acid block">PERSONALIZED</span>
           <span class="gradient-text block">BUSINESS SOLUTIONS</span>
         </h1>
         <p class="hero-desc text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-          Your reliable technology partner—building custom digital solutions that fit your business, streamline operations, and drive sustainable growth.
+          Your reliable technology partner—building custom digital solutions that fit your business, streamline
+          operations, and drive sustainable growth.
         </p>
         <div class="hero-btns flex flex-wrap gap-4">
-          <a href="#services" class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold inline-flex items-center gap-3">
+          <a href="#services"
+            class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold inline-flex items-center gap-3">
             Explore Services <i class="fa-solid fa-arrow-down"></i>
           </a>
-          <a href="#contact" class="bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-3">
+          <a href="#contact"
+            class="bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-3">
             Start a Project <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -237,9 +373,12 @@
       <!-- Carousel Indicators -->
       <div class="absolute bottom-8 right-6 md:right-12 z-20 flex items-center gap-3">
         <button class="carousel-dot w-8 h-1 rounded-full bg-acid transition-all duration-300" data-slide="0"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="1"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="2"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="3"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
+          data-slide="1"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
+          data-slide="2"></button>
+        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
+          data-slide="3"></button>
       </div>
     </div>
 
@@ -274,7 +413,9 @@
       </h2>
       <div class="glass-panel rounded-3xl p-8 md:p-12 neon-hover">
         <p class="text-gray-300 text-lg md:text-xl leading-relaxed">
-          At KreviaTech, we build personalized technology solutions for businesses—not one-size-fits-all products. Backed by industry experience and trusted by clients in the United Kingdom, USA, and India, we focus on quality, transparency, and long-term partnerships, giving every project the dedicated attention it deserves.
+          At KreviaTech, we build personalized technology solutions for businesses—not one-size-fits-all products.
+          Backed by industry experience and trusted by clients in the United Kingdom, USA, and India, we focus on
+          quality, transparency, and long-term partnerships, giving every project the dedicated attention it deserves.
         </p>
       </div>
     </div>
@@ -299,77 +440,109 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="serviceCards">
 
         <!-- Card 1 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+        <div
+          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
+          </div>
           <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+            <div
+              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-code text-acid text-xl"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Web & Application Development</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Custom websites, web applications, mobile apps, and enterprise platforms built for performance, scalability, and exceptional user experiences.</p>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Custom websites, web applications, mobile apps, and
+              enterprise platforms built for performance, scalability, and exceptional user experiences.</p>
           </div>
           <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">React • Next.js • Flutter</span>
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">React
+              • Next.js • Flutter</span>
           </div>
         </div>
 
         <!-- Card 2 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+        <div
+          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
+          </div>
           <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+            <div
+              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-gears text-acid text-xl"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Custom Software Development</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Business management systems, CRMs, ERP solutions, customer portals, and bespoke software engineered around your unique workflows.</p>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Business management systems, CRMs, ERP solutions,
+              customer portals, and bespoke software engineered around your unique workflows.</p>
           </div>
           <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Node.js • Python • PostgreSQL</span>
+            <span
+              class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Node.js •
+              Python • PostgreSQL</span>
           </div>
         </div>
 
         <!-- Card 3 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+        <div
+          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
+          </div>
           <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+            <div
+              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-robot text-acid text-xl"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">AI Chatbots & AI Automation</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Intelligent AI chatbots, customer support automation, workflow automation, knowledge assistants, and AI agents powered by the latest LLM technologies.</p>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Intelligent AI chatbots, customer support automation,
+              workflow automation, knowledge assistants, and AI agents powered by the latest LLM technologies.</p>
           </div>
           <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">OpenAI • LLMs • LangChain</span>
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">OpenAI
+              • LLMs • LangChain</span>
           </div>
         </div>
 
         <!-- Card 4 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+        <div
+          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
+          </div>
           <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+            <div
+              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-bullhorn text-acid text-xl"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Marketing Automation</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Automate lead generation, email campaigns, WhatsApp messaging, CRM workflows, customer journeys, and sales follow-ups to increase conversions.</p>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">Automate lead generation, email campaigns, WhatsApp
+              messaging, CRM workflows, customer journeys, and sales follow-ups to increase conversions.</p>
           </div>
           <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">CRM • WhatsApp API • Email Automation</span>
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">CRM •
+              WhatsApp API • Email Automation</span>
           </div>
         </div>
 
         <!-- Card 5 -->
-        <div class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between md:col-span-2 lg:col-span-1">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500"></div>
+        <div
+          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between md:col-span-2 lg:col-span-1">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
+          </div>
           <div class="relative z-10">
-            <div class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
+            <div
+              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
               <i class="fa-solid fa-palette text-acid text-xl"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">UI/UX Design & Branding</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">User-centered interface design, wireframes, prototypes, brand identity, and digital experiences that are intuitive, modern, and conversion-focused.</p>
+            <p class="text-gray-400 leading-relaxed text-sm mb-6">User-centered interface design, wireframes,
+              prototypes, brand identity, and digital experiences that are intuitive, modern, and conversion-focused.
+            </p>
           </div>
           <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Figma • Adobe CC • Prototyping</span>
+            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Figma
+              • Adobe CC • Prototyping</span>
           </div>
         </div>
 
@@ -383,12 +556,14 @@
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Businesses We've Helped Grow</span>
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Businesses We've Helped
+          Grow</span>
         <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
           OUR PROJECTS
         </h2>
         <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-          We partner with businesses to build modern digital experiences, automate operations, and create scalable technology solutions.
+          We partner with businesses to build modern digital experiences, automate operations, and create scalable
+          technology solutions.
         </p>
       </div>
 
@@ -399,17 +574,22 @@
         <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
           <!-- Screenshot Preview -->
           <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+            <div
+              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
                 <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">bombay-deli.com</span>
               </div>
-              <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
+              <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo"
+                class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
             </div>
-            <img src="screenshort/bombaaydili.png" alt="Bombay Delicatessen Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+            <img src="screenshort/bombaaydili.png" alt="Bombay Delicatessen Screenshot"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
+            </div>
           </div>
           <!-- Card Content -->
           <div class="p-8 flex-1 flex flex-col justify-between">
@@ -417,22 +597,31 @@
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs uppercase tracking-widest text-acid font-semibold block">01 / Case Study</span>
                 <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Logo"
+                    class="w-4 h-4 rounded-full bg-white p-0.5" />
                   <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
                 </div>
               </div>
               <h3 class="text-2xl font-bold text-white mb-2">Bombay Delicatessen</h3>
               <h4 class="text-sm font-medium text-gray-300 mb-4">Restaurant Technology & Digital Experience</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Designed and developed digital solutions to enhance the customer journey, improve online ordering, and strengthen the restaurant's digital presence.</p>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Designed and developed digital solutions to enhance
+                the customer journey, improve online ordering, and strengthen the restaurant's digital presence.</p>
             </div>
             <div>
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Restaurant Website</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">UX/UI</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Performance</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Digital Experience</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Restaurant
+                  Website</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">UX/UI</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Performance</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Digital
+                  Experience</span>
               </div>
-              <a href="https://bombay-deli.com/" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+              <a href="https://bombay-deli.com/" target="_blank" rel="noopener noreferrer"
+                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
                 Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -443,17 +632,22 @@
         <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
           <!-- Screenshot Preview -->
           <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+            <div
+              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
                 <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">goldbankjewellers.co.uk</span>
               </div>
-              <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Goldbank Jewellers Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
+              <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128"
+                alt="Goldbank Jewellers Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
             </div>
-            <img src="screenshort/goldbank.png" alt="Goldbank Jewellers Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+            <img src="screenshort/goldbank.png" alt="Goldbank Jewellers Screenshot"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
+            </div>
           </div>
           <!-- Card Content -->
           <div class="p-8 flex-1 flex flex-col justify-between">
@@ -461,22 +655,33 @@
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs uppercase tracking-widest text-acid font-semibold block">02 / Case Study</span>
                 <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Logo"
+                    class="w-4 h-4 rounded-full bg-white p-0.5" />
                   <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
                 </div>
               </div>
               <h3 class="text-2xl font-bold text-white mb-2">Goldbank Jewellers</h3>
               <h4 class="text-sm font-medium text-gray-300 mb-4">Luxury Jewellery & Watch Service Platform</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Built a custom repair management platform, customer enquiry system, and business workflow automation to streamline watch repair operations and customer communication.</p>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Built a custom repair management platform, customer
+                enquiry system, and business workflow automation to streamline watch repair operations and customer
+                communication.</p>
             </div>
             <div>
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Custom CRM</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Repair Management</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Web Development</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Automation</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Custom
+                  CRM</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Repair
+                  Management</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Web
+                  Development</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Automation</span>
               </div>
-              <a href="https://www.goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+              <a href="https://www.goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer"
+                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
                 Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -487,17 +692,22 @@
         <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
           <!-- Screenshot Preview -->
           <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+            <div
+              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
                 <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">vintageitacademy.in</span>
               </div>
-              <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Vintage IT Academy Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
+              <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128"
+                alt="Vintage IT Academy Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
             </div>
-            <img src="screenshort/vintageIT.png" alt="Vintage IT Academy Screenshot" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+            <img src="screenshort/vintageIT.png" alt="Vintage IT Academy Screenshot"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
+            </div>
           </div>
           <!-- Card Content -->
           <div class="p-8 flex-1 flex flex-col justify-between">
@@ -505,21 +715,30 @@
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs uppercase tracking-widest text-acid font-semibold block">03 / Case Study</span>
                 <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Logo" class="w-4 h-4 rounded-full bg-white p-0.5" />
+                  <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Logo"
+                    class="w-4 h-4 rounded-full bg-white p-0.5" />
                   <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
                 </div>
               </div>
               <h3 class="text-2xl font-bold text-white mb-2">Vintage IT Academy</h3>
               <h4 class="text-sm font-medium text-gray-300 mb-4">Education & Training Platform</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Developed a modern educational platform focused on professional training, course management, and digital branding to help students access quality technical education.</p>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Developed a modern educational platform focused on
+                professional training, course management, and digital branding to help students access quality technical
+                education.</p>
             </div>
             <div>
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Website Development</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Branding</span>
-                <span class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Education Platform</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Website
+                  Development</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Branding</span>
+                <span
+                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Education
+                  Platform</span>
               </div>
-              <a href="https://www.vintageitacademy.in" target="_blank" rel="noopener noreferrer" class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
+              <a href="https://www.vintageitacademy.in" target="_blank" rel="noopener noreferrer"
+                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
                 Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -547,13 +766,16 @@
       <div class="marquee-track">
         <div class="flex items-center gap-12 px-6">
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web
+              Services</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft
+              Azure</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google
+              Cloud</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
             <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
@@ -574,19 +796,23 @@
             <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span
+              class="text-sm font-medium">Terraform</span>
           </div>
         </div>
         <!-- Duplicate for seamless loop -->
         <div class="flex items-center gap-12 px-6">
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web
+              Services</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft
+              Azure</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google
+              Cloud</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
             <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
@@ -607,7 +833,8 @@
             <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span
+              class="text-sm font-medium">Terraform</span>
           </div>
         </div>
       </div>
@@ -627,7 +854,8 @@
             <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span
+              class="text-sm font-medium">PostgreSQL</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
             <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
@@ -642,10 +870,12 @@
             <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind
+              CSS</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span
+              class="text-sm font-medium">GraphQL</span>
           </div>
         </div>
         <!-- Duplicate -->
@@ -660,7 +890,8 @@
             <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span
+              class="text-sm font-medium">PostgreSQL</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
             <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
@@ -675,10 +906,12 @@
             <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind
+              CSS</span>
           </div>
           <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span
+              class="text-sm font-medium">GraphQL</span>
           </div>
         </div>
       </div>
@@ -688,7 +921,8 @@
   <!-- ========== BIG TEXT SECTION ========== -->
   <section class="py-12 md:py-20 overflow-hidden border-t border-white/5">
     <div id="big-text" class="whitespace-nowrap text-center">
-      <span class="font-display text-[8vw] md:text-[6vw] font-bold tracking-tighter leading-none" style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
+      <span class="font-display text-[8vw] md:text-[6vw] font-bold tracking-tighter leading-none"
+        style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
         INNOVATION — RELIABILITY — SCALE
       </span>
     </div>
@@ -700,7 +934,8 @@
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Trusted by Businesses Across Industries</span>
+        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Trusted by Businesses
+          Across Industries</span>
         <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
           CLIENT TESTIMONIALS
         </h2>
@@ -723,10 +958,14 @@
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech understood our vision from day one. They delivered a fast, modern website that perfectly reflects our brand while creating a seamless experience for our customers. Their attention to detail and commitment to quality made them an outstanding technology partner."</p>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech understood our vision from day one. They
+              delivered a fast, modern website that perfectly reflects our brand while creating a seamless experience
+              for our customers. Their attention to detail and commitment to quality made them an outstanding technology
+              partner."</p>
           </div>
           <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo"
+              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
             <div>
               <div class="text-white text-sm font-semibold">Management Team</div>
               <div class="text-acid text-xs uppercase tracking-wider font-semibold">Bombay Delicatessen</div>
@@ -745,10 +984,14 @@
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"From our customer enquiry system to our repair management workflow, KreviaTech built solutions that genuinely improved how we operate. Their team is responsive, professional, and always focused on solving real business problems."</p>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"From our customer enquiry system to our repair
+              management workflow, KreviaTech built solutions that genuinely improved how we operate. Their team is
+              responsive, professional, and always focused on solving real business problems."</p>
           </div>
           <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Goldbank Jewellers Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128"
+              alt="Goldbank Jewellers Logo"
+              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
             <div>
               <div class="text-white text-sm font-semibold">Management Team</div>
               <div class="text-acid text-xs uppercase tracking-wider font-semibold">Goldbank Jewellers</div>
@@ -767,10 +1010,14 @@
               <i class="fa-solid fa-star text-acid text-sm"></i>
               <i class="fa-solid fa-star text-acid text-sm"></i>
             </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech helped us establish a strong online presence with a professional website that represents our academy perfectly. Their personalized approach, creative thinking, and ongoing support made the entire process smooth and successful."</p>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech helped us establish a strong online
+              presence with a professional website that represents our academy perfectly. Their personalized approach,
+              creative thinking, and ongoing support made the entire process smooth and successful."</p>
           </div>
           <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Vintage IT Academy Logo" class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
+            <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128"
+              alt="Vintage IT Academy Logo"
+              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
             <div>
               <div class="text-white text-sm font-semibold">Management Team</div>
               <div class="text-acid text-xs uppercase tracking-wider font-semibold">Vintage IT Academy</div>
@@ -808,7 +1055,8 @@
               </div>
               <div>
                 <h4 class="text-white font-semibold mb-1">WhatsApp Direct</h4>
-                <a href="https://wa.me/918638476755" target="_blank" class="text-acid hover:underline font-mono text-sm font-semibold">+91 8638476755</a>
+                <a href="https://wa.me/918638476755" target="_blank"
+                  class="text-acid hover:underline font-mono text-sm font-semibold">+91 8638476755</a>
                 <p class="text-gray-400 text-xs mt-1">Chat directly with our tech team on WhatsApp</p>
               </div>
             </div>
@@ -838,16 +1086,20 @@
           <!-- Social Links -->
           <div class="mt-10 flex items-center gap-4">
             <span class="text-xs uppercase tracking-[0.2em] text-gray-500 mr-2">Follow Us</span>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#"
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-linkedin-in text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#"
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-x-twitter text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#"
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-github text-sm"></i>
             </a>
-            <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
+            <a href="#"
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
               <i class="fa-brands fa-instagram text-sm"></i>
             </a>
           </div>
@@ -860,14 +1112,16 @@
               <div class="form-group relative">
                 <input type="text" id="fname" placeholder=" " required
                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="fname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
+                <label for="fname"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                   First Name *
                 </label>
               </div>
               <div class="form-group relative">
                 <input type="text" id="lname" placeholder=" " required
                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="lname" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
+                <label for="lname"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                   Last Name *
                 </label>
               </div>
@@ -875,7 +1129,8 @@
             <div class="form-group relative">
               <input type="email" id="email" placeholder=" " required
                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-              <label for="email" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
+              <label for="email"
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                 Email Address *
               </label>
             </div>
@@ -883,19 +1138,24 @@
               <select id="service" required
                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-gray-400 text-sm outline-none focus:border-acid/50 transition-colors duration-300 appearance-none cursor-pointer">
                 <option value="" disabled selected>Select a Service *</option>
-                <option value="Web & Application Development" class="bg-charcoal text-white">Web & Application Development</option>
-                <option value="Custom Software Development" class="bg-charcoal text-white">Custom Software Development</option>
-                <option value="AI Chatbots & AI Automation" class="bg-charcoal text-white">AI Chatbots & AI Automation</option>
+                <option value="Web & Application Development" class="bg-charcoal text-white">Web & Application
+                  Development</option>
+                <option value="Custom Software Development" class="bg-charcoal text-white">Custom Software Development
+                </option>
+                <option value="AI Chatbots & AI Automation" class="bg-charcoal text-white">AI Chatbots & AI Automation
+                </option>
                 <option value="Marketing Automation" class="bg-charcoal text-white">Marketing Automation</option>
                 <option value="UI/UX Design & Branding" class="bg-charcoal text-white">UI/UX Design & Branding</option>
                 <option value="Other" class="bg-charcoal text-white">Other</option>
               </select>
-              <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
+              <i
+                class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
             </div>
             <div class="form-group relative">
               <textarea id="message" placeholder=" " rows="4" required
                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300 resize-none"></textarea>
-              <label for="message" class="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
+              <label for="message"
+                class="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
                 Tell us about your project *
               </label>
             </div>
@@ -922,29 +1182,41 @@
             Krevia<span class="text-acid">Tech</span>
           </a>
           <p class="text-gray-400 text-sm mt-4 leading-relaxed">
-            Your reliable technology partner—building custom digital solutions that fit your business, streamline operations, and drive sustainable growth.
+            Your reliable technology partner—building custom digital solutions that fit your business, streamline
+            operations, and drive sustainable growth.
           </p>
         </div>
         <!-- Services -->
         <div>
           <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Services</h4>
           <ul class="space-y-3">
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Web & App Development</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Custom Software</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">AI & Automation</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Marketing Automation</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">UI/UX Design</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Web &
+                App Development</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Custom
+                Software</a></li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">AI &
+                Automation</a></li>
+            <li><a href="#services"
+                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Marketing Automation</a>
+            </li>
+            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">UI/UX
+                Design</a></li>
           </ul>
         </div>
         <!-- Company -->
         <div>
           <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Company</h4>
           <ul class="space-y-3">
-            <li><a href="#about" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">About Us</a></li>
-            <li><a href="#projects" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Projects</a></li>
-            <li><a href="#technologies" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Tech Stack</a></li>
-            <li><a href="#testimonials" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Testimonials</a></li>
-            <li><a href="#contact" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
+            <li><a href="#about" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">About
+                Us</a></li>
+            <li><a href="#projects"
+                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Projects</a></li>
+            <li><a href="#technologies"
+                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Tech Stack</a></li>
+            <li><a href="#testimonials"
+                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Testimonials</a></li>
+            <li><a href="#contact"
+                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
           </ul>
         </div>
         <!-- Newsletter -->
@@ -954,7 +1226,8 @@
           <form id="newsletterForm" class="flex gap-2">
             <input type="email" placeholder="your@email.com" required
               class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-            <button type="submit" class="bg-acid text-obsidian px-4 py-3 rounded-full font-bold hover:bg-white transition-colors duration-300">
+            <button type="submit"
+              class="bg-acid text-obsidian px-4 py-3 rounded-full font-bold hover:bg-white transition-colors duration-300">
               <i class="fa-solid fa-arrow-right text-sm"></i>
             </button>
           </form>
@@ -1049,9 +1322,9 @@
     startCarousel();
 
     // ===== CONTACT FORM TO WHATSAPP (+91 8638476755) =====
-    document.getElementById('contactFormEl').addEventListener('submit', function(e) {
+    document.getElementById('contactFormEl').addEventListener('submit', function (e) {
       e.preventDefault();
-      
+
       const fname = document.getElementById('fname').value.trim();
       const lname = document.getElementById('lname').value.trim();
       const email = document.getElementById('email').value.trim();
@@ -1061,11 +1334,11 @@
 
       const waNumber = '918638476755';
       const waMessage = `*New Website Enquiry — KreviaTech*\n\n` +
-                        `*First Name:* ${fname}\n` +
-                        `*Last Name:* ${lname}\n` +
-                        `*Email Address:* ${email}\n` +
-                        `*Service Selected:* ${serviceText}\n\n` +
-                        `*Project Details:* ${message}`;
+        `*First Name:* ${fname}\n` +
+        `*Last Name:* ${lname}\n` +
+        `*Email Address:* ${email}\n` +
+        `*Service Selected:* ${serviceText}\n\n` +
+        `*Project Details:* ${message}`;
 
       const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent(waMessage)}`;
 
@@ -1083,7 +1356,7 @@
     });
 
     // ===== NEWSLETTER FORM =====
-    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
       e.preventDefault();
       showToast('Subscribed! Welcome to the KreviaTech newsletter.');
       this.reset();
@@ -1155,7 +1428,7 @@
       h3.addEventListener('mouseenter', () => fx.setText(original));
     });
 
-    document.getElementById('service').addEventListener('change', function() {
+    document.getElementById('service').addEventListener('change', function () {
       if (this.value) {
         this.style.color = '#E1E1E1';
       }
@@ -1163,4 +1436,5 @@
   </script>
 
 </body>
+
 </html>
