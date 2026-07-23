@@ -43,6 +43,18 @@ app.post('/api/contact', async (req, res) => {
     return res.status(400).json({ success: false, error: 'All fields are required' });
   }
 
+  // Development Fallback: If running with default placeholder email, log to console and simulate success
+  if (process.env.EMAIL_USER === 'your-gmail-email@gmail.com') {
+    console.log('\n--- DEVELOPMENT MODE (PLACEHOLDER EMAIL) ---');
+    console.log('Form submission received:');
+    console.log(`Name:    ${fname} ${lname}`);
+    console.log(`Email:   ${email}`);
+    console.log(`Service: ${service}`);
+    console.log(`Message: ${message}`);
+    console.log('---------------------------------------------\n');
+    return res.status(200).json({ success: true, devMode: true });
+  }
+
   // HTML email layout for the inquiry notification
   const htmlContent = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e3e8ee; border-radius: 8px; background-color: #ffffff;">
