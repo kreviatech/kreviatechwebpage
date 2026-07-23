@@ -2,255 +2,1685 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KreviaTech — Personalized Business Solutions</title>
-  <link rel="icon" type="image/png" href="screenshort/logofav.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { obsidian: '#050505', charcoal: '#0F1115', acid: '#CCFF00', silver: '#E1E1E1', glass: 'rgba(255,255,255,0.05)' },
-          fontFamily: { sans: ['Space Grotesk', 'sans-serif'], display: ['Syncopate', 'sans-serif'] },
-          dropShadow: { neon: '0 0 5px rgba(204,255,0,0.5)' },
-          clipPath: { slant: 'polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)' }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KreviaTech — We Build Personalized Business Solutions</title>
+  <link rel="icon" type="image/png" href="image/K icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --primary-soft: #665efd;
+      --primary-bg-subdued-hover: #b9b9f9;
+      --brand-dark-900: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-mute: #64748d;
+      --ink-mute-2: #61718a;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --canvas-cream: #f5e9d4;
+      --hairline: #e3e8ee;
+      --hairline-input: #a8c3de;
+      --ruby: #ea2261;
+      --magenta: #f96bee;
+      --lemon: #9b6829;
+      --shadow-blue: #003770;
+      --rounded-xs: 4px;
+      --rounded-sm: 6px;
+      --rounded-md: 8px;
+      --rounded-lg: 12px;
+      --rounded-xl: 16px;
+      --rounded-pill: 9999px;
+      --spacing-xxs: 2px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 12px;
+      --spacing-lg: 16px;
+      --spacing-xl: 24px;
+      --spacing-xxl: 32px;
+      --spacing-huge: 64px;
+      --shadow-1: rgba(0, 55, 112, 0.08) 0 1px 3px;
+      --shadow-2: rgba(0, 55, 112, 0.08) 0 8px 24px, rgba(0, 55, 112, 0.04) 0 2px 6px;
     }
 
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale
     }
 
     body {
-      background: #050505;
-      color: #E1E1E1;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "ss01";
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.4;
+      letter-spacing: 0;
+      color: var(--ink);
+      background: var(--canvas);
       overflow-x: hidden;
     }
 
-    /* Noise Overlay */
-    .noise-overlay {
-      position: fixed;
+    .tnum {
+      font-feature-settings: "tnum", "ss01"
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto
+    }
+
+    /* GRADIENT MESH */
+    .gradient-mesh {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 460px;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gradient-mesh::before {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      background:
+        radial-gradient(ellipse 80% 60% at 8% 15%, #f5e9d4 0%, transparent 55%),
+        radial-gradient(ellipse 55% 50% at 25% 5%, #f4a261 0%, transparent 48%),
+        radial-gradient(ellipse 50% 55% at 45% 25%, #c4b5fd 0%, transparent 52%),
+        radial-gradient(ellipse 55% 50% at 65% 10%, #533afd 0%, transparent 52%),
+        radial-gradient(ellipse 45% 50% at 85% 30%, #ea2261 0%, transparent 48%),
+        radial-gradient(ellipse 35% 40% at 75% 0%, #f96bee 0%, transparent 45%);
+      filter: blur(60px);
+      opacity: .8;
+    }
+
+    .gradient-mesh::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(to bottom, transparent, var(--canvas));
+    }
+
+    .gradient-mesh-dark {
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-      opacity: 0.04;
+      overflow: hidden;
+      z-index: 0;
       pointer-events: none;
-      z-index: 9000;
     }
 
-    /* Gradient Text */
-    .gradient-text {
-      background: linear-gradient(to bottom, #FFFFFF 0%, #9ca3af 50%, #111827 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .gradient-mesh-dark::before {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(83, 58, 253, .25) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 50% 10%, rgba(234, 34, 97, .15) 0%, transparent 50%),
+        radial-gradient(ellipse 55% 50% at 90% 30%, rgba(249, 107, 238, .12) 0%, transparent 50%);
+      filter: blur(80px);
+      opacity: 1;
     }
 
-    /* Neon Hover Card */
-    .neon-hover {
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .neon-hover:hover {
-      box-shadow: 0 0 20px rgba(204, 255, 0, 0.15);
-      border-color: rgba(204, 255, 0, 0.4);
-      transform: translateY(-4px);
-    }
-
-    /* Glass Panel */
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.05);
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid var(--hairline);
+      transition: box-shadow .2s;
     }
 
-    /* Marquee */
+    .nav.scrolled {
+      box-shadow: var(--shadow-1)
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      gap: var(--spacing-xl);
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -.2px;
+      color: var(--ink);
+      flex-shrink: 0
+    }
+
+    .nav-logo span {
+      color: var(--primary)
+    }
+
+    .logo-icon {
+      height: 24px;
+      width: auto;
+      object-fit: contain
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex: 1;
+      justify-content: center
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-mute-2);
+      transition: color .15s;
+      padding: var(--spacing-xs) 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink)
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      flex-shrink: 0
+    }
+
+    .nav-signin {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-mute-2);
+      transition: color .15s
+    }
+
+    .nav-signin:hover {
+      color: var(--ink)
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: var(--spacing-xs);
+      background: none;
+      border: none
+    }
+
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--ink);
+      border-radius: 1px;
+      transition: all .25s
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(4px, 5px)
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(4px, -5px)
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep)
+    }
+
+    .btn-primary:active {
+      background: var(--primary-press);
+      transform: scale(.98)
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--canvas);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-bg-subdued-hover)
+    }
+
+    .btn-secondary:active {
+      transform: scale(.98)
+    }
+
+    .btn-on-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .btn-on-dark:hover {
+      background: #252870
+    }
+
+    .btn-on-dark:active {
+      transform: scale(.98)
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--on-primary);
+      color: var(--brand-dark-900);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .btn-white:hover {
+      background: #e8eaf0
+    }
+
+    .btn-white:active {
+      transform: scale(.98)
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 100px var(--spacing-xl) 80px;
+      text-align: center
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 840px;
+      margin: 0 auto
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: .1px;
+      text-transform: uppercase;
+      color: var(--primary-deep);
+      background: var(--primary-bg-subdued-hover);
+      padding: 4px 8px;
+      border-radius: var(--rounded-pill);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -1.4px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-lg);
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      max-width: 580px;
+      margin: 0 auto var(--spacing-xxl);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    /* SECTION COMMON */
+    .section {
+      padding: 96px var(--spacing-xl)
+    }
+
+    .section-soft {
+      background: var(--canvas-soft)
+    }
+
+    .section-dark {
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      position: relative;
+      overflow: hidden
+    }
+
+    .section-dark .section-header h2 {
+      color: var(--on-primary)
+    }
+
+    .section-dark .section-header p {
+      color: rgba(255, 255, 255, .6)
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin: 0 auto var(--spacing-huge);
+      text-align: center
+    }
+
+    .section-header .eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: .1px;
+      text-transform: uppercase;
+      color: var(--primary-deep);
+      background: var(--primary-bg-subdued-hover);
+      padding: 4px 8px;
+      border-radius: var(--rounded-pill);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .section-dark .section-header .eyebrow {
+      background: rgba(83, 58, 253, .25);
+      color: var(--primary-soft);
+    }
+
+    .section-header h2 {
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -.96px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .section-header p {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--ink-secondary)
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-xxl);
+      box-shadow: var(--shadow-1);
+      transition: box-shadow .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--ruby));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1)
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-2);
+      transform: translateY(-3px)
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-bg-subdued-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary-deep)
+    }
+
+    .service-card h3 {
+      font-size: 26px;
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -.26px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .service-card p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink-secondary)
+    }
+
+    .service-card .learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      margin-top: var(--spacing-xl);
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--primary);
+      transition: gap .15s;
+    }
+
+    .service-card .learn-more:hover {
+      gap: var(--spacing-sm)
+    }
+
+    .service-card .learn-more svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .service-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      margin-top: auto;
+      padding-top: var(--spacing-md);
+    }
+
+    .service-tech span {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--primary-deep);
+      background: var(--primary-bg-subdued-hover);
+      padding: 3px 8px;
+      border-radius: var(--rounded-xs);
+      font-feature-settings: "ss01";
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-1);
+      transition: box-shadow .25s, transform .25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow-2);
+      transform: translateY(-3px)
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: var(--brand-dark-900);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05)
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 37, 61, .6) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--spacing-xl);
+    }
+
+    .project-tag {
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: .1px;
+      color: var(--on-primary);
+      background: rgba(83, 58, 253, .8);
+      padding: 4px 10px;
+      border-radius: var(--rounded-pill);
+      font-feature-settings: "ss01";
+    }
+
+    .project-body {
+      padding: var(--spacing-xl);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-body h3 {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -.22px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .project-body p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm)
+    }
+
+    .project-tech span {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--primary-deep);
+      background: var(--primary-bg-subdued-hover);
+      padding: 3px 8px;
+      font-feature-settings: "ss01";
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .project-badge-container {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .project-badge {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 3px 8px;
+      border-radius: var(--rounded-xs);
+      background: var(--canvas-soft);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+    }
+
+    .project-live-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .project-live-link:hover {
+      color: var(--primary-soft);
+    }
+
+    .project-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-top: -2px;
+      margin-bottom: var(--spacing-md);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .project-action {
+      margin-top: auto;
+      padding-top: var(--spacing-xl);
+    }
+
+    .project-visit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px var(--spacing-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-md);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      transition: background 0.2s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .project-visit-btn:hover {
+      background: var(--primary-soft);
+      color: var(--on-primary);
+    }
+
+    .project-visit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* TECH STACK */
+    .mb-6 {
+      margin-bottom: 24px;
+    }
+    .overflow-hidden {
+      overflow: hidden;
+    }
+    .flex {
+      display: flex;
+    }
+    .items-center {
+      align-items: center;
+    }
+    .gap-12 {
+      gap: 48px;
+    }
+    .gap-3 {
+      gap: 12px;
+    }
+    .px-6 {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .py-4 {
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .whitespace-nowrap {
+      white-space: nowrap;
+    }
+    .rounded-2xl {
+      border-radius: 16px;
+    }
+    .text-2xl {
+      font-size: 24px;
+    }
+    .text-sm {
+      font-size: 14px;
+    }
+    .font-medium {
+      font-weight: 500;
+    }
+
+    .tech-marquee-container {
+      overflow: hidden;
+      position: relative;
+      padding: 12px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 30s linear infinite;
+      animation: marquee-scroll 45s linear infinite;
     }
 
     .marquee-track:hover {
       animation-play-state: paused;
     }
 
-    @keyframes marquee {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
     .marquee-reverse .marquee-track {
-      animation: marquee-reverse 35s linear infinite;
+      animation: marquee-scroll-reverse 45s linear infinite;
     }
 
-    .marquee-reverse .marquee-track:hover {
-      animation-play-state: paused;
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
-    @keyframes marquee-reverse {
+    @keyframes marquee-scroll-reverse {
       0% {
         transform: translateX(-50%);
       }
-
       100% {
         transform: translateX(0);
       }
     }
 
-    /* Carousel */
-    .carousel-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
     }
 
-    .carousel-slide.active {
-      opacity: 1;
+    .neon-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Image Styles */
-    .carousel-img {
+    .neon-hover:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(83, 58, 253, 0.35);
+      box-shadow: 0 10px 25px rgba(83, 58, 253, 0.12), 0 0 12px rgba(83, 58, 253, 0.06);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-xxl);
+      box-shadow: var(--shadow-1);
+      transition: box-shadow .25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-2)
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .testimonial-stars svg {
+      width: 16px;
+      height: 16px;
+      color: var(--lemon)
+    }
+
+    .testimonial-quote {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-xl);
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-top: auto;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-bg-subdued-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--primary-deep);
+      font-feature-settings: "ss01";
+    }
+
+    .testimonial-name {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      font-feature-settings: "ss01"
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink-mute);
+      font-feature-settings: "ss01"
+    }
+
+    /* CONTACT FORM */
+    .contact-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-huge);
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -.64px;
+      color: var(--on-primary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, .6);
+      margin-bottom: var(--spacing-xxl)
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: rgba(83, 58, 253, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary-soft)
+    }
+
+    .contact-detail-text {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, .8);
+      font-feature-settings: "ss01"
+    }
+
+    .contact-detail-label {
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .4);
+      text-transform: uppercase;
+      letter-spacing: .1px;
+      font-feature-settings: "ss01"
+    }
+
+    .contact-form {
+      background: var(--canvas);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-xxl);
+      box-shadow: var(--shadow-2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: var(--spacing-xxl)
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-sm);
+      font-feature-settings: "ss01";
+    }
+
+    .form-input,
+    .form-textarea {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.55) contrast(1.1);
-      transform: scale(1);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.4;
+      font-family: inherit;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-md);
+      border: 1px solid var(--hairline-input);
+      border-radius: var(--rounded-sm);
+      transition: border-color .15s;
+      outline: none;
     }
 
-    /* Button Slide Effect */
-    .btn-slide {
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--primary)
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--ink-mute)
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: var(--ruby);
+      margin-top: var(--spacing-xs);
+      display: none;
+      font-feature-settings: "ss01"
+    }
+
+    .form-error.visible {
+      display: block
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--spacing-xxl);
+    }
+
+    .form-success.visible {
+      display: block
+    }
+
+    .form-success svg {
+      width: 48px;
+      height: 48px;
+      color: var(--primary);
+      margin-bottom: var(--spacing-lg)
+    }
+
+    .form-success h4 {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: -.22px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-sm)
+    }
+
+    .form-success p {
+      font-size: 15px;
+      color: var(--ink-secondary)
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 96px var(--spacing-xl);
+      text-align: center;
       position: relative;
-      overflow: hidden;
-      z-index: 1;
+      overflow: hidden
     }
 
-    .btn-slide::before {
-      content: '';
-      position: absolute;
+    .cta-section .gradient-mesh {
+      height: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .35
+    }
+
+    .cta-section .cta-content {
+      position: relative;
+      z-index: 1
+    }
+
+    .cta-section h2 {
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -.96px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-xxl);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--canvas);
+      border-top: 1px solid var(--hairline);
+      padding: var(--spacing-huge) var(--spacing-xl) var(--spacing-xxl);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: var(--spacing-xxl);
+      margin-bottom: var(--spacing-huge);
+    }
+
+    .footer-brand .nav-logo {
+      margin-bottom: var(--spacing-lg);
+      display: inline-flex
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      line-height: 1.5;
+      letter-spacing: -.39px;
+      max-width: 280px;
+      font-feature-settings: "ss01"
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: .1px;
+      color: var(--ink);
+      margin-bottom: var(--spacing-lg);
+      font-feature-settings: "ss01";
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-md);
+      transition: color .15s;
+      letter-spacing: -.39px;
+      font-feature-settings: "ss01";
+    }
+
+    .footer-col a:hover {
+      color: var(--ink)
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--ink-mute);
+      font-feature-settings: "ss01";
+      letter-spacing: -.39px
+    }
+
+    .footer-social {
+      display: flex;
+      gap: var(--spacing-md)
+    }
+
+    .footer-social a {
+      color: var(--ink-mute);
+      transition: color .15s
+    }
+
+    .footer-social a:hover {
+      color: var(--ink)
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: #CCFF00;
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-      z-index: -1;
+      background: rgba(255, 255, 255, .97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xl);
     }
 
-    .btn-slide:hover::before {
-      transform: translateY(0);
+    .mobile-menu.open {
+      display: flex
     }
 
-    .btn-slide:hover {
-      color: #050505;
+    .mobile-menu a {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: -.26px;
+      color: var(--ink)
     }
 
-    /* Counter */
-    .counter {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Toast */
+    /* TOAST */
     .toast {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      z-index: 10000;
-      padding: 1rem 1.5rem;
-      border-radius: 0.75rem;
-      background: #111318;
-      border: 1px solid rgba(204, 255, 0, 0.3);
-      color: #CCFF00;
-      font-size: 0.875rem;
+      bottom: var(--spacing-xl);
+      right: var(--spacing-xl);
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-radius: var(--rounded-lg);
+      font-size: 14px;
+      font-weight: 300;
+      box-shadow: var(--shadow-2);
+      z-index: 200;
       transform: translateY(120%);
       opacity: 0;
-      transition: all 0.4s ease;
+      transition: all .3s ease;
+      font-feature-settings: "ss01";
+      max-width: 360px;
     }
 
     .toast.show {
       transform: translateY(0);
+      opacity: 1
+    }
+
+    /* ANIMATIONS */
+    .anim {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .anim.visible {
       opacity: 1;
+      transform: translateY(0)
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
+    .anim-d1 {
+      transition-delay: .1s
     }
 
-    ::-webkit-scrollbar-track {
-      background: #050505;
+    .anim-d2 {
+      transition-delay: .2s
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: #333;
-      border-radius: 3px;
+    .anim-d3 {
+      transition-delay: .3s
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: #CCFF00;
+    .anim-d4 {
+      transition-delay: .4s
     }
 
-    /* Floating label */
-    .form-group input:focus~label,
-    .form-group input:not(:placeholder-shown)~label,
-    .form-group textarea:focus~label,
-    .form-group textarea:not(:placeholder-shown)~label {
-      transform: translateY(-1.75rem) scale(0.8);
-      color: #CCFF00;
+    .anim-d5 {
+      transition-delay: .5s
     }
 
-    /* Ambient glow */
-    .ambient-glow {
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: #CCFF00;
-      filter: blur(150px);
-      opacity: 0.05;
+    @media(prefers-reduced-motion:reduce) {
+      .anim {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      .tech-track,
+      .marquee-track {
+        animation: none
+      }
+
+      .service-card,
+      .project-card,
+      .testimonial-card,
+      .tech-item-icon {
+        transition: none
+      }
+
+      .service-card:hover,
+      .project-card:hover,
+      .tech-item:hover .tech-item-icon {
+        transform: none
+      }
+
+      .project-card:hover .project-thumb img {
+        transform: none
+      }
+
+      .service-card::after {
+        transition: none
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1023px) {
+
+      .services-grid,
+      .projects-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .footer-brand {
+        grid-column: span 3
+      }
+
+      .section-header h2,
+      .cta-section h2 {
+        font-size: 36px;
+        letter-spacing: -.64px
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        letter-spacing: -1px
+      }
+
+      .contact-info h3 {
+        font-size: 26px
+      }
+    }
+
+    @media(max-width:767px) {
+
+      .nav-links,
+      .nav-actions {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      .hero {
+        padding: 56px var(--spacing-lg) 48px
+      }
+
+      .hero h1 {
+        font-size: 30px;
+        letter-spacing: -.64px;
+        text-transform: none
+      }
+
+      .section {
+        padding: 64px var(--spacing-lg)
+      }
+
+      .section-header h2,
+      .cta-section h2 {
+        font-size: 32px;
+        letter-spacing: -.64px
+      }
+
+      .services-grid,
+      .projects-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-row {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .footer-brand {
+        grid-column: span 2
+      }
+
+      .gradient-mesh {
+        height: 280px
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-on-dark,
+      .btn-white {
+        padding: 12px 20px;
+        min-height: 44px;
+        min-width: 44px
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center
+      }
+
+      .tech-item-icon {
+        width: 52px;
+        height: 52px
+      }
+
+      .tech-item-icon svg {
+        width: 26px;
+        height: 26px
+      }
+    }
+
+    @media(max-width:480px) {
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-brand {
+        grid-column: span 1
+      }
+    }
+
+    /* HERO DIVIDER */
+    .hero-divider {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-xl);
+    }
+
+    .hero-divider hr {
+      border: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ABOUT SECTION */
+    .section.about {
+      position: relative;
+      padding: 80px var(--spacing-xl);
+      overflow: hidden;
+    }
+
+    .about-accent {
       position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(83, 58, 253, 0.05) 0%, transparent 70%);
+      z-index: 0;
       pointer-events: none;
     }
 
-    /* Testimonial quote */
-    .quote-mark {
-      font-size: 6rem;
-      line-height: 1;
-      color: rgba(204, 255, 0, 0.15);
-      font-family: Georgia, serif;
-      position: absolute;
-      top: -1rem;
-      left: 1rem;
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--spacing-huge);
+      align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
-    @media (max-width: 768px) {
-      .quote-mark {
-        font-size: 4rem;
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .about-content h2 {
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--brand-dark-900);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .about-content p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-lg);
+    }
+
+    .about-value {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+    }
+
+    .about-value-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: rgba(83, 58, 253, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .about-value-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .about-value h4 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--brand-dark-900);
+      margin-bottom: var(--spacing-xs);
+      font-feature-settings: "ss01";
+    }
+
+    .about-value p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-mute);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-xl);
+    }
+
+    .about-stat {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-xxl) var(--spacing-xl);
+      text-align: center;
+      box-shadow: var(--shadow-1);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .about-stat:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-2);
+    }
+
+    .about-stat-number {
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: -1px;
+      font-feature-settings: "ss01";
+    }
+
+    .about-stat-label {
+      font-size: 13px;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-feature-settings: "ss01";
+    }
+
+    /* MEDIA QUERIES FOR ABOUT */
+    @media(max-width: 1023px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xxl);
+      }
+    }
+
+    @media(max-width: 767px) {
+      .about-values {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -258,1184 +1688,980 @@
 
 <body>
 
-  <!-- Noise Overlay -->
-  <div class="noise-overlay"></div>
-
-  <!-- ========== NAVIGATION ========== -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[100] bg-obsidian/90 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
-        Krevia<span class="text-acid">Tech</span>
-      </a>
-      <!-- Desktop Menu -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#about"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">About
-          Us</a>
-        <a href="#services"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Services</a>
-        <a href="#projects"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Projects</a>
-        <a href="#technologies"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Tech
-          Stack</a>
-        <a href="#testimonials"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Testimonials</a>
-        <a href="#contact"
-          class="text-gray-400 hover:text-acid transition-colors duration-150 text-sm uppercase tracking-[0.15em]">Contact</a>
-        <a href="#contact"
-          class="btn-slide border border-white/20 text-white text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold">
-          Get Started
-        </a>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo" class="logo-icon"></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
       </div>
-      <!-- Mobile Toggle -->
-      <button id="menuToggle" class="md:hidden text-white text-2xl z-[110]">
-        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      <div class="nav-actions">
+        <a href="#" class="nav-signin">Sign in</a>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get
+          in Touch</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
       </button>
-    </div>
-    <!-- Mobile Menu -->
-    <div id="mobileMenu"
-      class="md:hidden fixed inset-0 bg-obsidian/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500">
-      <a href="#about"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">About
-        Us</a>
-      <a href="#services"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Services</a>
-      <a href="#projects"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Projects</a>
-      <a href="#technologies"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Tech
-        Stack</a>
-      <a href="#testimonials"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Testimonials</a>
-      <a href="#contact"
-        class="mobile-link text-2xl font-display uppercase tracking-[0.2em] text-gray-300 hover:text-acid transition-colors">Contact</a>
-      <a href="#contact"
-        class="mt-4 btn-slide border border-acid text-acid text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-full font-bold">
-        Get Started
-      </a>
     </div>
   </nav>
 
-  <!-- ========== HERO SECTION ========== -->
-  <section id="hero" class="relative min-h-screen lg:h-screen min-h-[620px] overflow-hidden flex items-center">
-    <!-- Slides -->
-    <div class="carousel-slide active">
-      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Tech Network"
-        class="carousel-img" />
-    </div>
-    <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80" alt="Circuit Board"
-        class="carousel-img" />
-    </div>
-    <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80" alt="Server Room"
-        class="carousel-img" />
-    </div>
-    <div class="carousel-slide">
-      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80" alt="Team Working"
-        class="carousel-img" />
-    </div>
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#projects" onclick="closeMobile()">Projects</a>
+    <a href="#technologies" onclick="closeMobile()">Technologies</a>
+    <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <button class="btn-primary" style="margin-top:16px"
+      onclick="closeMobile();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in
+      Touch</button>
+  </div>
 
-    <!-- Gradient Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-obsidian/25 to-transparent z-10 pointer-events-none"></div>
-
-    <!-- Content -->
-    <div class="relative z-20 w-full h-full flex flex-col justify-end pt-28 pb-16 sm:pb-20 md:pb-24 px-6 max-w-7xl mx-auto">
-      <div class="max-w-4xl">
-        <div
-          class="hero-tag inline-flex items-center gap-2 border border-white/10 rounded-full px-3.5 py-1.5 mb-4 md:mb-5 backdrop-blur-sm bg-white/5">
-          <span class="w-2 h-2 bg-acid rounded-full animate-pulse"></span>
-          <span class="text-[0.65rem] sm:text-xs uppercase tracking-[0.25em] text-gray-400">Reliable Technology Partner</span>
-        </div>
-        <h1
-          class="hero-title font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tighter mb-4 md:mb-5">
-          <span class="gradient-text block">WE BUILD</span>
-          <span class="text-acid block">PERSONALIZED</span>
-          <span class="gradient-text block">BUSINESS SOLUTIONS</span>
-        </h1>
-        <p class="hero-desc text-gray-400 text-sm sm:text-base md:text-lg max-w-xl md:max-w-2xl mb-6 md:mb-8 leading-relaxed">
-          Your reliable technology partner—building custom digital solutions that fit your business, streamline
-          operations, and drive sustainable growth.
-        </p>
-        <div class="hero-btns flex flex-wrap gap-3.5 md:gap-4">
-          <a href="#services"
-            class="btn-slide border border-white/20 text-white text-[0.7rem] sm:text-xs uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold inline-flex items-center gap-2.5">
-            Explore Services <i class="fa-solid fa-arrow-down"></i>
-          </a>
-          <a href="#contact"
-            class="bg-acid text-obsidian text-[0.7rem] sm:text-xs uppercase tracking-[0.2em] px-6 py-3.5 md:px-8 md:py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 inline-flex items-center gap-2.5">
-            Start a Project <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Carousel Indicators -->
-      <div class="absolute bottom-6 sm:bottom-8 right-6 md:right-12 z-20 flex items-center gap-3">
-        <button class="carousel-dot w-8 h-1 rounded-full bg-acid transition-all duration-300" data-slide="0"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
-          data-slide="1"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
-          data-slide="2"></button>
-        <button class="carousel-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300"
-          data-slide="3"></button>
-      </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-2 hero-scroll">
-      <span class="text-[0.6rem] uppercase tracking-[0.3em] text-gray-500">Scroll</span>
-      <div class="w-px h-8 bg-gradient-to-b from-acid/50 to-transparent animate-pulse"></div>
-    </div>
-  </section>
-
-  <!-- ========== STATS BAR ========== -->
-  <section class="relative border-y border-white/5 bg-charcoal/50">
-    <div class="max-w-4xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
-      <div class="stat-item flex flex-col items-center justify-center">
-        <div class="text-4xl md:text-5xl font-bold text-acid">3+</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2 font-semibold">Projects Delivered</div>
-      </div>
-      <div class="stat-item flex flex-col items-center justify-center">
-        <div class="text-4xl md:text-5xl font-bold text-white">UK, USA & India</div>
-        <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2 font-semibold">Trusted Partners</div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="gradient-mesh"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">KreviaTech Solutions</span>
+      <h1>We Build Personalized Business Solutions</h1>
+      <p class="hero-sub">From custom web applications to enterprise software, we craft technology solutions tailored to
+        your unique business challenges and growth goals.</p>
+      <div class="hero-actions">
+        <button class="btn-primary"
+          onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Our
+          Services</button>
+        <button class="btn-secondary"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
       </div>
     </div>
   </section>
 
-  <!-- ========== ABOUT US SECTION ========== -->
-  <section id="about" class="relative py-20 md:py-28 overflow-hidden border-b border-white/5">
-    <div class="ambient-glow top-0 -left-40"></div>
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">About KreviaTech</span>
-      <h2 class="section-title font-display text-3xl md:text-5xl font-bold tracking-tighter gradient-text mb-8">
-        Personalized Technology Solutions
-      </h2>
-      <div class="glass-panel rounded-3xl p-8 md:p-12 neon-hover">
-        <p class="text-gray-300 text-lg md:text-xl leading-relaxed">
-          At KreviaTech, we build personalized technology solutions for businesses—not one-size-fits-all products.
-          Backed by industry experience and trusted by clients in the United Kingdom, USA, and India, we focus on
-          quality, transparency, and long-term partnerships, giving every project the dedicated attention it deserves.
-        </p>
-      </div>
-    </div>
-  </section>
+  <div class="hero-divider">
+    <hr>
+  </div>
 
-  <!-- ========== SERVICES SECTION ========== -->
-  <section id="services" class="relative py-24 md:py-32 overflow-hidden">
-    <div class="ambient-glow top-0 -right-40"></div>
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">What We Do</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
-          OUR SERVICES
-        </h2>
-        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-          Tailored technology solutions designed to help businesses build, automate, and grow in the digital world.
-        </p>
-      </div>
-
-      <!-- Service Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="serviceCards">
-
-        <!-- Card 1 -->
-        <div
-          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div
-            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
-          </div>
-          <div class="relative z-10">
-            <div
-              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-code text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">Web & Application Development</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Custom websites, web applications, mobile apps, and
-              enterprise platforms built for performance, scalability, and exceptional user experiences.</p>
-          </div>
-          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">React
-              • Next.js • Flutter</span>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div
-          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div
-            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
-          </div>
-          <div class="relative z-10">
-            <div
-              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-gears text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">Custom Software Development</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Business management systems, CRMs, ERP solutions,
-              customer portals, and bespoke software engineered around your unique workflows.</p>
-          </div>
-          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span
-              class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Node.js •
-              Python • PostgreSQL</span>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div
-          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div
-            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
-          </div>
-          <div class="relative z-10">
-            <div
-              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-robot text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">AI Chatbots & AI Automation</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Intelligent AI chatbots, customer support automation,
-              workflow automation, knowledge assistants, and AI agents powered by the latest LLM technologies.</p>
-          </div>
-          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">OpenAI
-              • LLMs • LangChain</span>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div
-          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between">
-          <div
-            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
-          </div>
-          <div class="relative z-10">
-            <div
-              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-bullhorn text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">Marketing Automation</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">Automate lead generation, email campaigns, WhatsApp
-              messaging, CRM workflows, customer journeys, and sales follow-ups to increase conversions.</p>
-          </div>
-          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">CRM •
-              WhatsApp API • Email Automation</span>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div
-          class="service-card glass-panel rounded-3xl p-8 neon-hover group relative overflow-hidden flex flex-col justify-between md:col-span-2 lg:col-span-1">
-          <div
-            class="absolute top-0 right-0 w-32 h-32 bg-acid/5 rounded-full blur-[60px] group-hover:bg-acid/10 transition-all duration-500">
-          </div>
-          <div class="relative z-10">
-            <div
-              class="w-14 h-14 rounded-2xl bg-acid/10 flex items-center justify-center mb-6 group-hover:bg-acid/20 transition-colors duration-300">
-              <i class="fa-solid fa-palette text-acid text-xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3">UI/UX Design & Branding</h3>
-            <p class="text-gray-400 leading-relaxed text-sm mb-6">User-centered interface design, wireframes,
-              prototypes, brand identity, and digital experiences that are intuitive, modern, and conversion-focused.
-            </p>
-          </div>
-          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/5">
-            <span class="text-xs font-semibold text-acid bg-acid/10 border border-acid/20 rounded-full px-3 py-1">Figma
-              • Adobe CC • Prototyping</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== OUR PROJECTS SECTION ========== -->
-  <section id="projects" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5 bg-charcoal/30">
-    <div class="ambient-glow -top-40 -left-40"></div>
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Businesses We've Helped
-          Grow</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
-          OUR PROJECTS
-        </h2>
-        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-          We partner with businesses to build modern digital experiences, automate operations, and create scalable
-          technology solutions.
-        </p>
-      </div>
-
-      <!-- Project Cards Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="projectCards">
-
-        <!-- Project 1 -->
-        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
-          <!-- Screenshot Preview -->
-          <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div
-              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">bombay-deli.com</span>
-              </div>
-              <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo"
-                class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
-            </div>
-            <img src="screenshort/bombaaydili.png" alt="Bombay Delicatessen Screenshot"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
-            </div>
-          </div>
-          <!-- Card Content -->
-          <div class="p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">01 / Case Study</span>
-                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Logo"
-                    class="w-4 h-4 rounded-full bg-white p-0.5" />
-                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
-                </div>
-              </div>
-              <h3 class="text-2xl font-bold text-white mb-2">Bombay Delicatessen</h3>
-              <h4 class="text-sm font-medium text-gray-300 mb-4">Restaurant Technology & Digital Experience</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Designed and developed digital solutions to enhance
-                the customer journey, improve online ordering, and strengthen the restaurant's digital presence.</p>
+  <!-- ABOUT US -->
+  <section class="section about" id="about">
+    <div class="about-accent"></div>
+    <div class="about-inner">
+      <div class="about-content anim-slide-left">
+        <span class="eyebrow">About Us</span>
+        <h2>Technology partners who understand your business</h2>
+        <p>Founded with a mission to bridge the gap between innovative technology and real business needs, KreviaTech has grown from a small team of passionate engineers into a full-service technology consultancy trusted by startups and enterprises alike.</p>
+        <p>We don't believe in one-size-fits-all solutions. Every line of code we write, every system we architect, and every strategy we develop is tailored to the unique challenges and aspirations of each client we serve.</p>
+        <div class="about-values">
+          <div class="about-value anim anim-d1">
+            <div class="about-value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
             </div>
             <div>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Restaurant
-                  Website</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">UX/UI</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Performance</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Digital
-                  Experience</span>
-              </div>
-              <a href="https://bombay-deli.com/" target="_blank" rel="noopener noreferrer"
-                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
-                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <h4>Global Reach</h4>
+              <p>Serving clients across 12+ countries with culturally aware solutions.</p>
             </div>
           </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
-          <!-- Screenshot Preview -->
-          <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div
-              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">goldbankjewellers.co.uk</span>
-              </div>
-              <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128"
-                alt="Goldbank Jewellers Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
-            </div>
-            <img src="screenshort/goldbank.png" alt="Goldbank Jewellers Screenshot"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
-            </div>
-          </div>
-          <!-- Card Content -->
-          <div class="p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">02 / Case Study</span>
-                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128" alt="Logo"
-                    class="w-4 h-4 rounded-full bg-white p-0.5" />
-                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
-                </div>
-              </div>
-              <h3 class="text-2xl font-bold text-white mb-2">Goldbank Jewellers</h3>
-              <h4 class="text-sm font-medium text-gray-300 mb-4">Luxury Jewellery & Watch Service Platform</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Built a custom repair management platform, customer
-                enquiry system, and business workflow automation to streamline watch repair operations and customer
-                communication.</p>
+          <div class="about-value anim anim-d2">
+            <div class="about-value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
             <div>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Custom
-                  CRM</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Repair
-                  Management</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Web
-                  Development</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Automation</span>
-              </div>
-              <a href="https://www.goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer"
-                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
-                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <h4>Agile Delivery</h4>
+              <p>Iterative development with transparent sprints and rapid time-to-market.</p>
             </div>
           </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card glass-panel rounded-3xl overflow-hidden neon-hover flex flex-col group">
-          <!-- Screenshot Preview -->
-          <div class="relative h-64 overflow-hidden bg-charcoal">
-            <div
-              class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-obsidian/85 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                <span class="text-[0.65rem] text-gray-300 ml-1 font-mono tracking-tight">vintageitacademy.in</span>
-              </div>
-              <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128"
-                alt="Vintage IT Academy Logo" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain" />
-            </div>
-            <img src="screenshort/vintageIT.png" alt="Vintage IT Academy Screenshot"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none">
-            </div>
-          </div>
-          <!-- Card Content -->
-          <div class="p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs uppercase tracking-widest text-acid font-semibold block">03 / Case Study</span>
-                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-                  <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128" alt="Logo"
-                    class="w-4 h-4 rounded-full bg-white p-0.5" />
-                  <span class="text-[0.65rem] text-gray-300 uppercase tracking-wider font-bold">Live Site</span>
-                </div>
-              </div>
-              <h3 class="text-2xl font-bold text-white mb-2">Vintage IT Academy</h3>
-              <h4 class="text-sm font-medium text-gray-300 mb-4">Education & Training Platform</h4>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">Developed a modern educational platform focused on
-                professional training, course management, and digital branding to help students access quality technical
-                education.</p>
+          <div class="about-value anim anim-d3">
+            <div class="about-value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
             </div>
             <div>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Website
-                  Development</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Branding</span>
-                <span
-                  class="text-[0.65rem] uppercase tracking-wider text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1">Education
-                  Platform</span>
-              </div>
-              <a href="https://www.vintageitacademy.in" target="_blank" rel="noopener noreferrer"
-                class="btn-slide border border-acid/50 text-acid text-xs uppercase tracking-[0.2em] px-6 py-3 rounded-full font-bold inline-flex items-center gap-2 w-full justify-center">
-                Visit Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <h4>Dedicated Teams</h4>
+              <p>Cross-functional squads fully embedded in your project lifecycle.</p>
             </div>
           </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== TOOLS & TECHNOLOGIES (MARQUEE) ========== -->
-  <section id="technologies" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
-      <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Our Tech Stack</span>
-      <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
-        TOOLS & TECHNOLOGIES
-      </h2>
-      <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-        We leverage cutting-edge technologies to deliver robust, scalable, and future-proof solutions.
-      </p>
-    </div>
-
-    <!-- Marquee Row 1 -->
-    <div class="mb-6 overflow-hidden">
-      <div class="marquee-track">
-        <div class="flex items-center gap-12 px-6">
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web
-              Services</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft
-              Azure</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google
-              Cloud</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span
-              class="text-sm font-medium">Terraform</span>
-          </div>
-        </div>
-        <!-- Duplicate for seamless loop -->
-        <div class="flex items-center gap-12 px-6">
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web
-              Services</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft
-              Azure</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google
-              Cloud</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span
-              class="text-sm font-medium">Terraform</span>
+          <div class="about-value anim anim-d4">
+            <div class="about-value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Enterprise Security</h4>
+              <p>SOC 2 compliant processes with end-to-end data protection built in.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Marquee Row 2 (Reverse) -->
-    <div class="marquee-reverse overflow-hidden">
-      <div class="marquee-track">
-        <div class="flex items-center gap-12 px-6">
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span
-              class="text-sm font-medium">PostgreSQL</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind
-              CSS</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span
-              class="text-sm font-medium">GraphQL</span>
-          </div>
+      <div class="about-stats anim-slide-right anim-d2">
+        <div class="about-stat anim-scale anim-d1">
+          <div class="about-stat-number" data-count="3" data-suffix="+">0</div>
+          <div class="about-stat-label">Projects Delivered</div>
         </div>
-        <!-- Duplicate -->
-        <div class="flex items-center gap-12 px-6">
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span
-              class="text-sm font-medium">PostgreSQL</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind
-              CSS</span>
-          </div>
-          <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
-            <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span
-              class="text-sm font-medium">GraphQL</span>
-          </div>
+        <div class="about-stat anim-scale anim-d2">
+          <div class="about-stat-number" style="font-size: 28px; line-height: 1.6; letter-spacing: -0.5px;">UK, USA & India</div>
+          <div class="about-stat-label">Trusted Partners</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== BIG TEXT SECTION ========== -->
-  <section class="py-12 md:py-20 overflow-hidden border-t border-white/5">
-    <div id="big-text" class="whitespace-nowrap text-center">
-      <span class="font-display text-[8vw] md:text-[6vw] font-bold tracking-tighter leading-none"
-        style="-webkit-text-stroke: 1px rgba(255,255,255,0.15); -webkit-text-fill-color: transparent;">
-        INNOVATION — RELIABILITY — SCALE
-      </span>
+  <!-- OUR SERVICES -->
+  <section class="section section-soft" id="services">
+    <div class="section-header anim">
+      <span class="eyebrow">Our Services</span>
+      <h2>End-to-end technology services</h2>
+      <p>We combine deep technical expertise with strategic thinking to deliver solutions that drive real business
+        outcomes.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Web & Application Development -->
+      <div class="service-card anim anim-d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </div>
+        <h3>Web & Application Development</h3>
+        <p>Custom websites, web applications, mobile apps, and enterprise platforms built for performance, scalability, and exceptional user experiences.</p>
+        <div class="service-tech">
+          <span>React</span><span>Next.js</span><span>Flutter</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening Web & Application Development details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Custom Software Development -->
+      <div class="service-card anim anim-d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+          </svg>
+        </div>
+        <h3>Custom Software Development</h3>
+        <p>Business management systems, CRMs, ERP solutions, customer portals, and bespoke software engineered around your unique workflows.</p>
+        <div class="service-tech">
+          <span>Node.js</span><span>Python</span><span>PostgreSQL</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening Custom Software Development details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- AI Chatbots & AI Automation -->
+      <div class="service-card anim anim-d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <line x1="9" y1="1" x2="9" y2="4" />
+            <line x1="15" y1="1" x2="15" y2="4" />
+            <line x1="9" y1="20" x2="9" y2="23" />
+            <line x1="15" y1="20" x2="15" y2="23" />
+            <line x1="20" y1="9" x2="23" y2="9" />
+            <line x1="20" y1="15" x2="23" y2="15" />
+            <line x1="1" y1="9" x2="4" y2="9" />
+            <line x1="1" y1="15" x2="4" y2="15" />
+          </svg>
+        </div>
+        <h3>AI Chatbots & AI Automation</h3>
+        <p>Intelligent AI chatbots, customer support automation, workflow automation, knowledge assistants, and AI agents powered by the latest LLM technologies.</p>
+        <div class="service-tech">
+          <span>OpenAI</span><span>LLMs</span><span>LangChain</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening AI Chatbots & AI Automation details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Marketing Automation -->
+      <div class="service-card anim anim-d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </div>
+        <h3>Marketing Automation</h3>
+        <p>Automate lead generation, email campaigns, WhatsApp messaging, CRM workflows, customer journeys, and sales follow-ups to increase conversions.</p>
+        <div class="service-tech">
+          <span>CRM</span><span>WhatsApp API</span><span>Email Automation</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening Marketing Automation details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- UI/UX Design & Branding -->
+      <div class="service-card anim anim-d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </div>
+        <h3>UI/UX Design & Branding</h3>
+        <p>User-centered interface design, wireframes, prototypes, brand identity, and digital experiences that are intuitive, modern, and conversion-focused.</p>
+        <div class="service-tech">
+          <span>Figma</span><span>Adobe CC</span><span>Prototyping</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening UI/UX Design & Branding details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Graphic Development & Content Creation -->
+      <div class="service-card anim anim-d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M23 7l-7 5 7 5V7z" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+          </svg>
+        </div>
+        <h3>Graphic Development & Content Creation</h3>
+        <p>Custom graphic design, social media posts, engaging promotional videos, and compelling content creation tailored to amplify your brand presence.</p>
+        <div class="service-tech">
+          <span>Graphic Design</span><span>SM Posts</span><span>Video Creation</span>
+        </div>
+        <a href="#" class="learn-more" onclick="showToast('Opening Graphic Development & Content Creation details...');return false">
+          Learn more
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ========== TESTIMONIALS ========== -->
-  <section id="testimonials" class="relative py-24 md:py-32 overflow-hidden">
-    <div class="ambient-glow -bottom-40 -left-40"></div>
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Trusted by Businesses
-          Across Industries</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
-          CLIENT TESTIMONIALS
-        </h2>
-        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-          Here's what our clients say about working with KreviaTech.
-        </p>
-      </div>
-
-      <!-- Testimonial Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonialCards">
-
-        <!-- Testimonial 1 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
-          <div class="quote-mark">"</div>
-          <div class="relative z-10 pt-4">
-            <div class="flex gap-1 mb-6">
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-            </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech understood our vision from day one. They
-              delivered a fast, modern website that perfectly reflects our brand while creating a seamless experience
-              for our customers. Their attention to detail and commitment to quality made them an outstanding technology
-              partner."</p>
-          </div>
-          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=bombay-deli.com&sz=128" alt="Bombay Delicatessen Logo"
-              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
-            <div>
-              <div class="text-white text-sm font-semibold">Management Team</div>
-              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Bombay Delicatessen</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
-          <div class="quote-mark">"</div>
-          <div class="relative z-10 pt-4">
-            <div class="flex gap-1 mb-6">
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-            </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"From our customer enquiry system to our repair
-              management workflow, KreviaTech built solutions that genuinely improved how we operate. Their team is
-              responsive, professional, and always focused on solving real business problems."</p>
-          </div>
-          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=www.goldbankjewellers.co.uk&sz=128"
-              alt="Goldbank Jewellers Logo"
-              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
-            <div>
-              <div class="text-white text-sm font-semibold">Management Team</div>
-              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Goldbank Jewellers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="testimonial-card glass-panel rounded-3xl p-8 neon-hover relative flex flex-col justify-between">
-          <div class="quote-mark">"</div>
-          <div class="relative z-10 pt-4">
-            <div class="flex gap-1 mb-6">
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-              <i class="fa-solid fa-star text-acid text-sm"></i>
-            </div>
-            <p class="text-gray-300 text-sm leading-relaxed mb-8">"KreviaTech helped us establish a strong online
-              presence with a professional website that represents our academy perfectly. Their personalized approach,
-              creative thinking, and ongoing support made the entire process smooth and successful."</p>
-          </div>
-          <div class="relative z-10 flex items-center gap-4 pt-4 border-t border-white/5">
-            <img src="https://www.google.com/s2/favicons?domain=www.vintageitacademy.in&sz=128"
-              alt="Vintage IT Academy Logo"
-              class="w-12 h-12 rounded-full bg-white p-2 object-contain border border-acid/30 shrink-0" />
-            <div>
-              <div class="text-white text-sm font-semibold">Management Team</div>
-              <div class="text-acid text-xs uppercase tracking-wider font-semibold">Vintage IT Academy</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <!-- OUR PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header anim">
+      <span class="eyebrow">Our Projects</span>
+      <h2>Work that speaks for itself</h2>
+      <p>A selection of recent projects showcasing our expertise across industries and technologies.</p>
     </div>
-  </section>
-
-  <!-- ========== HOW TO REACH US ========== -->
-  <section id="contact" class="relative py-24 md:py-32 overflow-hidden border-t border-white/5">
-    <div class="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="text-center mb-16 md:mb-20">
-        <span class="section-tag inline-block text-xs uppercase tracking-[0.3em] text-acid mb-4">Let's Talk</span>
-        <h2 class="section-title font-display text-4xl md:text-6xl font-bold tracking-tighter gradient-text">
-          HOW TO REACH US
-        </h2>
-        <p class="section-desc text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-          Ready to start your next project? Get in touch and let's build something extraordinary together.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-
-        <!-- Contact Info -->
-        <div id="contactInfo">
-          <div class="space-y-6">
-            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
-              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-brands fa-whatsapp text-acid text-2xl"></i>
-              </div>
-              <div>
-                <h4 class="text-white font-semibold mb-1">WhatsApp Direct</h4>
-                <a href="https://wa.me/918638476755" target="_blank"
-                  class="text-acid hover:underline font-mono text-sm font-semibold">+91 8638476755</a>
-                <p class="text-gray-400 text-xs mt-1">Chat directly with our tech team on WhatsApp</p>
-              </div>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
-              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-globe text-acid"></i>
-              </div>
-              <div>
-                <h4 class="text-white font-semibold mb-1">Global Presence</h4>
-                <p class="text-gray-400 text-sm leading-relaxed">Serving businesses & clients across UK, USA & India</p>
-              </div>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-6 neon-hover flex items-start gap-5">
-              <div class="w-12 h-12 rounded-xl bg-acid/10 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-envelope text-acid"></i>
-              </div>
-              <div>
-                <h4 class="text-white font-semibold mb-1">Email Us</h4>
-                <p class="text-gray-400 text-sm">hello@kreviatech.com</p>
-                <p class="text-gray-400 text-sm">contact@kreviatech.com</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Social Links -->
-          <div class="mt-10 flex items-center gap-4">
-            <span class="text-xs uppercase tracking-[0.2em] text-gray-500 mr-2">Follow Us</span>
-            <a href="#"
-              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
-              <i class="fa-brands fa-linkedin-in text-sm"></i>
-            </a>
-            <a href="#"
-              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
-              <i class="fa-brands fa-x-twitter text-sm"></i>
-            </a>
-            <a href="#"
-              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
-              <i class="fa-brands fa-github text-sm"></i>
-            </a>
-            <a href="#"
-              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-acid hover:border-acid/40 transition-all duration-300">
-              <i class="fa-brands fa-instagram text-sm"></i>
+    <div class="projects-grid">
+      <!-- PROJECT 1 -->
+      <div class="project-card anim anim-d1">
+        <div class="project-thumb">
+          <img src="image/bombaaydili.png" alt="Bombay Delicatessen Screenshot" loading="lazy">
+          <div class="project-overlay"><span class="project-tag">01 / Case Study</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <a href="https://bombay-deli.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
             </a>
           </div>
+          <h3>Bombay Delicatessen</h3>
+          <div class="project-subtitle">Restaurant Technology & Digital Experience</div>
+          <p>Designed and developed digital solutions to enhance the customer journey, improve online ordering, and strengthen the restaurant's digital presence.</p>
+          <div class="project-tech">
+            <span>Restaurant Website</span><span>UX/UI</span><span>Performance</span><span>Digital Experience</span>
+          </div>
+          <div class="project-action">
+            <a href="https://bombay-deli.com" target="_blank" rel="noopener noreferrer" class="project-visit-btn">Visit Project</a>
+          </div>
         </div>
+      </div>
 
-        <!-- Contact Form -->
-        <div id="contactForm">
-          <form id="contactFormEl" class="glass-panel rounded-3xl p-8 md:p-10 space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="form-group relative">
-                <input type="text" id="fname" placeholder=" " required
-                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="fname"
-                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
-                  First Name *
-                </label>
-              </div>
-              <div class="form-group relative">
-                <input type="text" id="lname" placeholder=" " required
-                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-                <label for="lname"
-                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
-                  Last Name *
-                </label>
-              </div>
-            </div>
-            <div class="form-group relative">
-              <input type="email" id="email" placeholder=" " required
-                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-              <label for="email"
-                class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
-                Email Address *
-              </label>
-            </div>
-            <div class="form-group relative">
-              <select id="service" required
-                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-gray-400 text-sm outline-none focus:border-acid/50 transition-colors duration-300 appearance-none cursor-pointer">
-                <option value="" disabled selected>Select a Service *</option>
-                <option value="Web & Application Development" class="bg-charcoal text-white">Web & Application
-                  Development</option>
-                <option value="Custom Software Development" class="bg-charcoal text-white">Custom Software Development
-                </option>
-                <option value="AI Chatbots & AI Automation" class="bg-charcoal text-white">AI Chatbots & AI Automation
-                </option>
-                <option value="Marketing Automation" class="bg-charcoal text-white">Marketing Automation</option>
-                <option value="UI/UX Design & Branding" class="bg-charcoal text-white">UI/UX Design & Branding</option>
-                <option value="Other" class="bg-charcoal text-white">Other</option>
-              </select>
-              <i
-                class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
-            </div>
-            <div class="form-group relative">
-              <textarea id="message" placeholder=" " rows="4" required
-                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300 resize-none"></textarea>
-              <label for="message"
-                class="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-300 pointer-events-none">
-                Tell us about your project *
-              </label>
-            </div>
-            <button type="submit" id="submitBtn"
-              class="w-full bg-acid text-obsidian text-xs uppercase tracking-[0.25em] px-8 py-4 rounded-full font-bold hover:bg-white transition-colors duration-300 flex items-center justify-center gap-3">
-              <span>Send Message</span>
-              <i class="fa-brands fa-whatsapp text-lg"></i>
-            </button>
-            <p class="text-center text-gray-400 text-xs">Submitting connects directly to WhatsApp (+91 8638476755)</p>
-          </form>
+      <!-- PROJECT 2 -->
+      <div class="project-card anim anim-d2">
+        <div class="project-thumb">
+          <img src="image/goldbank.png" alt="Goldbank Jewellers Screenshot" loading="lazy">
+          <div class="project-overlay"><span class="project-tag">02 / Case Study</span></div>
         </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <a href="https://goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer" class="project-live-link">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+            </a>
+          </div>
+          <h3>Goldbank Jewellers</h3>
+          <div class="project-subtitle">Luxury Jewellery & Watch Service Platform</div>
+          <p>Built a custom repair management platform, customer enquiry system, and business workflow automation to streamline watch repair operations and customer communication.</p>
+          <div class="project-tech">
+            <span>Custom CRM</span><span>Repair Management</span><span>Web Development</span><span>Automation</span>
+          </div>
+          <div class="project-action">
+            <a href="https://goldbankjewellers.co.uk" target="_blank" rel="noopener noreferrer" class="project-visit-btn">Visit Project</a>
+          </div>
+        </div>
+      </div>
 
+      <!-- PROJECT 3 -->
+      <div class="project-card anim anim-d3">
+        <div class="project-thumb">
+          <img src="image/vintageIT.png" alt="Vintage IT Academy Screenshot" loading="lazy">
+          <div class="project-overlay"><span class="project-tag">03 / Case Study</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <a href="https://vintageitacademy.in" target="_blank" rel="noopener noreferrer" class="project-live-link">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+            </a>
+          </div>
+          <h3>Vintage IT Academy</h3>
+          <div class="project-subtitle">Education & Training Platform</div>
+          <p>Developed a modern educational platform focused on professional training, course management, and digital branding to help students access quality technical education.</p>
+          <div class="project-tech">
+            <span>Website Development</span><span>Branding</span><span>Education Platform</span>
+          </div>
+          <div class="project-action">
+            <a href="https://vintageitacademy.in" target="_blank" rel="noopener noreferrer" class="project-visit-btn">Visit Project</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="border-t border-white/5 bg-charcoal/30">
-    <div class="max-w-7xl mx-auto px-6 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-        <!-- Brand -->
-        <div class="lg:col-span-1">
-          <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
-            Krevia<span class="text-acid">Tech</span>
-          </a>
-          <p class="text-gray-400 text-sm mt-4 leading-relaxed">
-            Your reliable technology partner—building custom digital solutions that fit your business, streamline
-            operations, and drive sustainable growth.
-          </p>
-        </div>
-        <!-- Services -->
-        <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Services</h4>
-          <ul class="space-y-3">
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Web &
-                App Development</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Custom
-                Software</a></li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">AI &
-                Automation</a></li>
-            <li><a href="#services"
-                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Marketing Automation</a>
-            </li>
-            <li><a href="#services" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">UI/UX
-                Design</a></li>
-          </ul>
-        </div>
-        <!-- Company -->
-        <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Company</h4>
-          <ul class="space-y-3">
-            <li><a href="#about" class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">About
-                Us</a></li>
-            <li><a href="#projects"
-                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Projects</a></li>
-            <li><a href="#technologies"
-                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Tech Stack</a></li>
-            <li><a href="#testimonials"
-                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Testimonials</a></li>
-            <li><a href="#contact"
-                class="text-gray-400 text-sm hover:text-acid transition-colors duration-150">Contact</a></li>
-          </ul>
-        </div>
-        <!-- Newsletter -->
-        <div>
-          <h4 class="text-xs uppercase tracking-[0.2em] text-gray-300 font-semibold mb-5">Stay Updated</h4>
-          <p class="text-gray-400 text-sm mb-4">Get tech insights delivered to your inbox.</p>
-          <form id="newsletterForm" class="flex gap-2">
-            <input type="email" placeholder="your@email.com" required
-              class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-3 text-white text-sm outline-none focus:border-acid/50 transition-colors duration-300" />
-            <button type="submit"
-              class="bg-acid text-obsidian px-4 py-3 rounded-full font-bold hover:bg-white transition-colors duration-300">
-              <i class="fa-solid fa-arrow-right text-sm"></i>
-            </button>
-          </form>
+  <!-- TOOLS & TECHNOLOGIES -->
+  <section class="section section-soft" id="technologies">
+    <div class="section-header anim">
+      <span class="eyebrow">Tools & Technologies</span>
+      <h2>The stack we trust</h2>
+      <p>We leverage industry-leading technologies to build robust, scalable, and future-proof solutions.</p>
+    </div>
+    <div class="tech-marquee-container anim">
+      <!-- Marquee Row 1 -->
+      <div class="mb-6 overflow-hidden">
+        <div class="marquee-track">
+          <div class="flex items-center gap-12 px-6">
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+            </div>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="flex items-center gap-12 px-6">
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-aws text-2xl text-[#FF9900]"></i><span class="text-sm font-medium">Amazon Web Services</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-microsoft text-2xl text-[#00A4EF]"></i><span class="text-sm font-medium">Microsoft Azure</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-google text-2xl text-[#4285F4]"></i><span class="text-sm font-medium">Google Cloud</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-docker text-2xl text-[#2496ED]"></i><span class="text-sm font-medium">Docker</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i><span class="text-sm font-medium">React</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-node-js text-2xl text-[#339933]"></i><span class="text-sm font-medium">Node.js</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-python text-2xl text-[#3776AB]"></i><span class="text-sm font-medium">Python</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-java text-2xl text-[#ED8B00]"></i><span class="text-sm font-medium">Java</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-cube text-2xl text-[#68A063]"></i><span class="text-sm font-medium">Kubernetes</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-terraform text-2xl text-[#7B42BC]"></i><span class="text-sm font-medium">Terraform</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-gray-500 text-xs">© 2026 KreviaTech. All rights reserved.</p>
-        <div class="flex items-center gap-6">
-          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Privacy Policy</a>
-          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Terms of Service</a>
-          <a href="#" class="text-gray-500 text-xs hover:text-acid transition-colors duration-150">Sitemap</a>
+      <!-- Marquee Row 2 (Reverse) -->
+      <div class="marquee-reverse overflow-hidden">
+        <div class="marquee-track">
+          <div class="flex items-center gap-12 px-6">
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+            </div>
+          </div>
+          <!-- Duplicate -->
+          <div class="flex items-center gap-12 px-6">
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i><span class="text-sm font-medium">Figma</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-git-alt text-2xl text-[#F05032]"></i><span class="text-sm font-medium">Git</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-jenkins text-2xl text-[#D24939]"></i><span class="text-sm font-medium">Jenkins</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-database text-2xl text-[#336791]"></i><span class="text-sm font-medium">PostgreSQL</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-leaf text-2xl text-[#00C853]"></i><span class="text-sm font-medium">MongoDB</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-bolt text-2xl text-[#FFCA28]"></i><span class="text-sm font-medium">Redis</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-brands fa-linux text-2xl text-[#FCC624]"></i><span class="text-sm font-medium">Linux</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-fire text-2xl text-[#FF6F00]"></i><span class="text-sm font-medium">Firebase</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-wind text-2xl text-[#38BDF8]"></i><span class="text-sm font-medium">Tailwind CSS</span>
+            </div>
+            <div class="tech-item flex items-center gap-3 glass-panel rounded-2xl px-6 py-4 whitespace-nowrap neon-hover">
+              <i class="fa-solid fa-diagram-project text-2xl text-[#FF4088]"></i><span class="text-sm font-medium">GraphQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-header anim">
+      <span class="eyebrow">Client Testimonials</span>
+      <h2>Trusted by Businesses Across Industries</h2>
+      <p>Here's what our clients say about working with KreviaTech.</p>
+    </div>
+    <div class="testimonials-grid">
+      <!-- Bombay Delicatessen Testimonial -->
+      <div class="testimonial-card anim anim-d1">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        </div>
+        <p class="testimonial-quote">"KreviaTech understood our vision from day one. They delivered a fast, modern website that perfectly reflects our brand while creating a seamless experience for our customers. Their attention to detail and commitment to quality made them an outstanding technology partner."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">BD</div>
+          <div>
+            <div class="testimonial-name">Management Team</div>
+            <div class="testimonial-role">Bombay Delicatessen</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goldbank Jewellers Testimonial -->
+      <div class="testimonial-card anim anim-d2">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        </div>
+        <p class="testimonial-quote">"From our customer enquiry system to our repair management workflow, KreviaTech built solutions that genuinely improved how we operate. Their team is responsive, professional, and always focused on solving real business problems."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">GJ</div>
+          <div>
+            <div class="testimonial-name">Management Team</div>
+            <div class="testimonial-role">Goldbank Jewellers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vintage IT Academy Testimonial -->
+      <div class="testimonial-card anim anim-d3">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        </div>
+        <p class="testimonial-quote">"KreviaTech helped us establish a strong online presence with a professional website that represents our academy perfectly. Their personalized approach, creative thinking, and ongoing support made the entire process smooth and successful."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">VI</div>
+          <div>
+            <div class="testimonial-name">Management Team</div>
+            <div class="testimonial-role">Vintage IT Academy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO REACH US -->
+  <section class="section section-dark" id="contact">
+    <div class="gradient-mesh-dark"></div>
+    <div class="section-header anim" style="position:relative;z-index:1">
+      <span class="eyebrow">How to Reach Us</span>
+      <h2>Let's build something great together</h2>
+      <p>Have a project in mind? We'd love to hear about it. Fill out the form and our team will get back to you within
+        24 hours.</p>
+    </div>
+    <div class="contact-wrapper anim" style="position:relative;z-index:1">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>Whether you have a detailed brief or just a rough idea, we're here to help shape it into a solution that
+          works for your business.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-text">hello@kreviatech.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-text">+1 (555) 123-4567</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-text">San Francisco, CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form" id="contactForm">
+        <form id="formFields" onsubmit="return handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" type="text" id="fname" placeholder="John" required>
+              <div class="form-error" id="fnameErr">Please enter your first name</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" type="text" id="lname" placeholder="Doe" required>
+              <div class="form-error" id="lnameErr">Please enter your last name</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="john@company.com" required>
+            <div class="form-error" id="emailErr">Please enter a valid email address</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service">Service Interested In</label>
+            <select class="form-input" id="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Web & Application Development">Web & Application Development</option>
+              <option value="Custom Software Development">Custom Software Development</option>
+              <option value="AI Chatbots & AI Automation">AI Chatbots & AI Automation</option>
+              <option value="Marketing Automation">Marketing Automation</option>
+              <option value="UI/UX Design & Branding">UI/UX Design & Branding</option>
+              <option value="Graphic Development & Content Creation">Graphic Development & Content Creation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Project Details</label>
+            <textarea class="form-textarea" id="message"
+              placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+            <div class="form-error" id="messageErr">Please describe your project</div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%">Send Message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          <h4>Message sent successfully</h4>
+          <p>Thank you for reaching out! Our team will get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="gradient-mesh"></div>
+    <div class="cta-content anim">
+      <h2>Ready to transform your business?</h2>
+      <p>Join the growing list of companies that trust KreviaTech to deliver personalized, high-impact technology
+        solutions.</p>
+      <div class="hero-actions">
+        <button class="btn-primary"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start Your Project</button>
+        <button class="btn-secondary"
+          onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Our Work</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo"
+              class="logo-icon"></a>
+          <p>We build personalized business solutions that drive growth, efficiency, and innovation for companies of all
+            sizes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Web & App Development</a>
+          <a href="#services">Custom Software</a>
+          <a href="#services">AI & Automation</a>
+          <a href="#services">Marketing Automation</a>
+          <a href="#services">UI/UX Design</a>
+          <a href="#services">Graphic & Content</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="testimonials.html">Testimonials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Case Studies</a>
+          <a href="#">Documentation</a>
+          <a href="#">API Reference</a>
+          <a href="#">Tech Stack</a>
+          <a href="#">Support</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="#">SLA Agreement</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KreviaTech. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+            </svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg></a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast">
-    <i class="fa-solid fa-check-circle mr-2"></i>
-    <span id="toastMsg">Message sent successfully!</span>
-  </div>
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
 
-  <!-- ========== SCRIPTS ========== -->
   <script>
-    // ===== MOBILE MENU =====
-    const menuToggle = document.getElementById('menuToggle');
+    // Nav scroll shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
-    const menuIcon = document.getElementById('menuIcon');
-    let menuOpen = false;
-
-    menuToggle.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      if (menuOpen) {
-        mobileMenu.style.transform = 'translateX(0)';
-        menuIcon.className = 'fa-solid fa-xmark';
-        document.body.style.overflow = 'hidden';
-      } else {
-        mobileMenu.style.transform = 'translateX(100%)';
-        menuIcon.className = 'fa-solid fa-bars';
-        document.body.style.overflow = '';
-      }
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
     });
-
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        menuOpen = false;
-        mobileMenu.style.transform = 'translateX(100%)';
-        menuIcon.className = 'fa-solid fa-bars';
-        document.body.style.overflow = '';
-      });
-    });
-
-    // ===== HERO CAROUSEL =====
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.carousel-dot');
-    let currentSlide = 0;
-    let carouselInterval;
-
-    function goToSlide(index) {
-      slides[currentSlide].classList.remove('active');
-      dots[currentSlide].classList.remove('bg-acid');
-      dots[currentSlide].classList.add('bg-white/30');
-      dots[currentSlide].style.width = '1rem';
-
-      currentSlide = index;
-
-      slides[currentSlide].classList.add('active');
-      dots[currentSlide].classList.add('bg-acid');
-      dots[currentSlide].classList.remove('bg-white/30');
-      dots[currentSlide].style.width = '2rem';
+    function closeMobile() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
-    function nextSlide() {
-      goToSlide((currentSlide + 1) % slides.length);
-    }
-
-    function startCarousel() {
-      carouselInterval = setInterval(nextSlide, 5000);
-    }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        clearInterval(carouselInterval);
-        goToSlide(parseInt(dot.dataset.slide));
-        startCarousel();
-      });
-    });
-
-    dots[0].style.width = '2rem';
-    startCarousel();
-
-    // ===== CONTACT FORM TO WHATSAPP (+91 8638476755) =====
-    document.getElementById('contactFormEl').addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const fname = document.getElementById('fname').value.trim();
-      const lname = document.getElementById('lname').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const serviceSelect = document.getElementById('service');
-      const serviceText = serviceSelect.value || (serviceSelect.options[serviceSelect.selectedIndex] ? serviceSelect.options[serviceSelect.selectedIndex].text : 'Not Specified');
-      const message = document.getElementById('message').value.trim();
-
-      const waNumber = '918638476755';
-      const waMessage = `*New Website Enquiry — KreviaTech*\n\n` +
-        `*First Name:* ${fname}\n` +
-        `*Last Name:* ${lname}\n` +
-        `*Email Address:* ${email}\n` +
-        `*Service Selected:* ${serviceText}\n\n` +
-        `*Project Details:* ${message}`;
-
-      const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent(waMessage)}`;
-
-      const btn = document.getElementById('submitBtn');
-      btn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i> Opening WhatsApp...';
-      btn.disabled = true;
-
-      setTimeout(() => {
-        window.open(waUrl, '_blank');
-        showToast('Opening WhatsApp with your enquiry...');
-        btn.innerHTML = '<span>Send Message</span><i class="fa-brands fa-whatsapp text-lg"></i>';
-        btn.disabled = false;
-        this.reset();
-      }, 600);
-    });
-
-    // ===== NEWSLETTER FORM =====
-    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      showToast('Subscribed! Welcome to the KreviaTech newsletter.');
-      this.reset();
-    });
-
-    // ===== TOAST =====
+    // Toast
+    let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
+      toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4000);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    // ===== TEXT SCRAMBLE on Service Cards =====
-    class TextScramble {
-      constructor(el) {
-        this.el = el;
-        this.chars = '!<>-_\\/[]{}—=+*^?#________';
-        this.update = this.update.bind(this);
-      }
-      setText(newText) {
-        const oldText = this.el.innerText;
-        const length = Math.max(oldText.length, newText.length);
-        const promise = new Promise(resolve => this.resolve = resolve);
-        this.queue = [];
-        for (let i = 0; i < length; i++) {
-          const from = oldText[i] || '';
-          const to = newText[i] || '';
-          const start = Math.floor(Math.random() * 40);
-          const end = start + Math.floor(Math.random() * 40);
-          this.queue.push({ from, to, start, end });
-        }
-        cancelAnimationFrame(this.frameRequest);
-        this.frame = 0;
-        this.update();
-        return promise;
-      }
-      update() {
-        let output = '';
-        let complete = 0;
-        for (let i = 0, n = this.queue.length; i < n; i++) {
-          let { from, to, start, end, char } = this.queue[i];
-          if (this.frame >= end) {
-            complete++;
-            output += to;
-          } else if (this.frame >= start) {
-            if (!char || Math.random() < 0.28) {
-              char = this.chars[Math.floor(Math.random() * this.chars.length)];
-              this.queue[i].char = char;
-            }
-            output += `<span class="text-acid/40">${char}</span>`;
-          } else {
-            output += from;
-          }
-        }
-        this.el.innerHTML = output;
-        if (complete === this.queue.length) {
-          this.resolve();
+    // Scroll animations
+    const animEls = document.querySelectorAll('.anim');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      animEls.forEach(el => obs.observe(el));
+    } else {
+      animEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // Form handling
+    function handleSubmit(e) {
+      e.preventDefault();
+      let valid = true;
+      const fields = [
+        { id: 'fname', err: 'fnameErr', check: v => v.trim().length > 0 },
+        { id: 'lname', err: 'lnameErr', check: v => v.trim().length > 0 },
+        { id: 'email', err: 'emailErr', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'message', err: 'messageErr', check: v => v.trim().length > 10 }
+      ];
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const errEl = document.getElementById(f.err);
+        if (!f.check(el.value)) {
+          errEl.classList.add('visible');
+          el.style.borderColor = 'var(--ruby)';
+          valid = false;
         } else {
-          this.frameRequest = requestAnimationFrame(this.update);
-          this.frame++;
+          errEl.classList.remove('visible');
+          el.style.borderColor = '';
         }
+      });
+      if (document.getElementById('service').value === '') {
+        document.getElementById('service').style.borderColor = 'var(--ruby)';
+        valid = false;
+      } else {
+        document.getElementById('service').style.borderColor = '';
       }
+      if (!valid) return false;
+
+      // Disable submit button during request
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Gather form values
+      const formData = {
+        fname: document.getElementById('fname').value,
+        lname: document.getElementById('lname').value,
+        email: document.getElementById('email').value,
+        service: document.getElementById('service').value,
+        message: document.getElementById('message').value
+      };
+
+      // Send to server
+      fetch('http://localhost:3000/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.success) {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').classList.add('visible');
+          showToast('Your message has been sent successfully!');
+        } else {
+          showToast('Error: ' + (data.error || 'Failed to send message'));
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      })
+      .catch(error => {
+        console.error('Submission error:', error);
+        showToast('Error: Could not connect to mail server.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      });
+
+      return false;
     }
 
-    document.querySelectorAll('.service-card h3').forEach(h3 => {
-      const fx = new TextScramble(h3);
-      const original = h3.textContent;
-      h3.addEventListener('mouseenter', () => fx.setText(original));
+    // Clear errors on input
+    document.querySelectorAll('.form-input, .form-textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        el.style.borderColor = '';
+        const errEl = el.parentElement.querySelector('.form-error');
+        if (errEl) errEl.classList.remove('visible');
+      });
     });
 
-    document.getElementById('service').addEventListener('change', function () {
-      if (this.value) {
-        this.style.color = '#E1E1E1';
-      }
-    });
+    // Stats Counter Animation
+    const countEls = document.querySelectorAll('.about-stat-number[data-count]');
+    if ('IntersectionObserver' in window) {
+      const countObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const countTo = parseInt(el.getAttribute('data-count'), 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            let count = 0;
+            const duration = 1500; // 1.5s
+            const frameRate = 1000 / 60; // 60fps
+            const totalFrames = Math.round(duration / frameRate);
+            const increment = countTo / totalFrames;
+            
+            let frame = 0;
+            const timer = setInterval(() => {
+              frame++;
+              count += increment;
+              if (frame >= totalFrames) {
+                el.textContent = countTo + suffix;
+                clearInterval(timer);
+              } else {
+                el.textContent = Math.round(count) + suffix;
+              }
+            }, frameRate);
+            
+            countObs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.2 });
+      countEls.forEach(el => countObs.observe(el));
+    } else {
+      countEls.forEach(el => {
+        const countTo = el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        el.textContent = countTo + suffix;
+      });
+    }
   </script>
-
 </body>
 
 </html>

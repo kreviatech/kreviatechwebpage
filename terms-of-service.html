@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — KreviaTech</title>
+  <link rel="icon" type="image/png" href="image/K icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --brand-dark-900: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-mute: #64748d;
+      --ink-mute-2: #61718a;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --hairline: #e3e8ee;
+      --rounded-sm: 6px;
+      --rounded-md: 8px;
+      --rounded-lg: 12px;
+      --rounded-pill: 9999px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 12px;
+      --spacing-lg: 16px;
+      --spacing-xl: 24px;
+      --spacing-xxl: 32px;
+      --spacing-huge: 64px;
+      --shadow-1: rgba(0, 55, 112, 0.08) 0 1px 3px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      gap: var(--spacing-xl);
+    }
+
+    .nav-logo img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-mute-2);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep);
+    }
+
+    /* LEGAL CONTENT */
+    .legal-container {
+      max-width: 800px;
+      margin: 40px auto 80px;
+      padding: var(--spacing-xl);
+    }
+
+    .legal-container h1 {
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--brand-dark-900);
+      margin-bottom: var(--spacing-xl);
+      letter-spacing: -0.8px;
+    }
+
+    .legal-container h2 {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--brand-dark-900);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .legal-container p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .legal-container ul {
+      margin-left: var(--spacing-xl);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .legal-container li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--canvas-soft);
+      border-top: 1px solid var(--hairline);
+      padding: var(--spacing-huge) var(--spacing-xl) var(--spacing-xxl);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: var(--spacing-xxl);
+      margin-bottom: var(--spacing-huge);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-md);
+      transition: color .15s;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    @media(max-width:767px) {
+      .nav-links {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+      }
+
+      .legal-container h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo"></a>
+      <div class="nav-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#technologies">Technologies</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-primary" onclick="window.location.href='index.html#contact'">Get in Touch</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="legal-container">
+    <h1>Terms of Service</h1>
+    <p>Last updated: July 23, 2026</p>
+
+    <h2>1. Agreement to Terms</h2>
+    <p>By accessing or using the KreviaTech website or our custom engineering, design, and software consulting services, you agree to be bound by these Terms of Service. If you do not agree, you are prohibited from using the site or services.</p>
+
+    <h2>2. Intellectual Property Rights</h2>
+    <p>Unless otherwise indicated, all source code, databases, designs, websites, audio, video, text, photographs, and graphics on the site (collectively, the "Content") and the trademarks and logos contained therein are owned or controlled by us, and are protected by international copyright and trademark laws.</p>
+
+    <h2>3. User Responsibilities</h2>
+    <p>When interacting with us or submitting requests, you represent and warrant that:</p>
+    <ul>
+      <li>All registration and submission information you provide is truthful, accurate, and complete.</li>
+      <li>You will maintain the accuracy of such details.</li>
+      <li>Your use of the services does not violate any applicable law or regulation.</li>
+    </ul>
+
+    <h2>4. Limitation of Liability</h2>
+    <p>In no event will KreviaTech, or our developers, partners, and agents, be liable to you or any third party for any direct, indirect, consequential, exemplary, incidental, special, or punitive damages (including lost profit, lost revenue, or loss of data) arising from your use of the site or our development services.</p>
+
+    <h2>5. Project Delivery & SLA</h2>
+    <p>Custom projects, website configurations, and software build agreements will be governed by specific, separate statement of work (SOW) documents and Service Level Agreements (SLA) negotiated individually with each business partner.</p>
+
+    <h2>6. Governing Law</h2>
+    <p>These Terms of Service and your use of the website are governed by and construed in accordance with the laws of the regions where we conduct business operations, without regard to conflict of law principles.</p>
+
+    <h2>7. Contact Us</h2>
+    <p>If you have any questions or complaints regarding these Terms, please contact hello@kreviatech.com.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo" style="margin-bottom:12px; height:24px;"></a>
+          <p>We build personalized business solutions that drive growth, efficiency, and innovation for companies of all sizes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="index.html#services">Web & App Development</a>
+          <a href="index.html#services">Custom Software</a>
+          <a href="index.html#services">AI & Automation</a>
+          <a href="index.html#services">Marketing Automation</a>
+          <a href="index.html#services">UI/UX Design</a>
+          <a href="index.html#services">Graphic & Content</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="testimonials.html">Testimonials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KreviaTech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

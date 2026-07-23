@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — KreviaTech</title>
+  <link rel="icon" type="image/png" href="image/K icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --brand-dark-900: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-mute: #64748d;
+      --ink-mute-2: #61718a;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --hairline: #e3e8ee;
+      --rounded-sm: 6px;
+      --rounded-md: 8px;
+      --rounded-lg: 12px;
+      --rounded-pill: 9999px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 12px;
+      --spacing-lg: 16px;
+      --spacing-xl: 24px;
+      --spacing-xxl: 32px;
+      --spacing-huge: 64px;
+      --shadow-1: rgba(0, 55, 112, 0.08) 0 1px 3px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      gap: var(--spacing-xl);
+    }
+
+    .nav-logo img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-mute-2);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep);
+    }
+
+    /* ABOUT CONTENT */
+    .about-hero {
+      position: relative;
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      text-align: center;
+      padding: 100px var(--spacing-xl) 80px;
+      overflow: hidden;
+    }
+
+    .gradient-mesh-dark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gradient-mesh-dark::before {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(83, 58, 253, .25) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 50% 10%, rgba(234, 34, 97, .15) 0%, transparent 50%),
+        radial-gradient(ellipse 55% 50% at 90% 30%, rgba(249, 107, 238, .12) 0%, transparent 50%);
+      filter: blur(80px);
+      opacity: 1;
+    }
+
+    .about-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-hero h1 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: var(--spacing-md);
+      letter-spacing: -1px;
+    }
+
+    .about-hero p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--spacing-huge);
+      align-items: center;
+      margin: 60px auto 80px;
+      max-width: 1200px;
+      padding: 0 var(--spacing-xl);
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .about-left .eyebrow {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.1px;
+      text-transform: uppercase;
+      color: var(--primary-deep);
+      background: rgba(83, 58, 253, 0.1);
+      padding: 4px 8px;
+      border-radius: var(--rounded-pill);
+      font-feature-settings: "ss01";
+    }
+
+    .about-left h2 {
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--brand-dark-900);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .about-left p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .about-pillar-card {
+      background: var(--canvas-soft);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-lg);
+    }
+
+    .about-pillar-card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--brand-dark-900);
+      margin-bottom: var(--spacing-xs);
+      font-feature-settings: "ss01";
+    }
+
+    .about-pillar-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-mute);
+    }
+
+    .about-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-right img {
+      width: 100%;
+      height: auto;
+      max-width: 480px;
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-2);
+    }
+
+    @media(max-width:1023px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+      }
+      
+      .about-right img {
+        max-width: 400px;
+      }
+    }
+
+    @media(max-width:767px) {
+      .about-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--canvas-soft);
+      border-top: 1px solid var(--hairline);
+      padding: var(--spacing-huge) var(--spacing-xl) var(--spacing-xxl);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: var(--spacing-xxl);
+      margin-bottom: var(--spacing-huge);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-md);
+      transition: color .15s;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    @media(max-width:767px) {
+      .nav-links {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo"></a>
+      <div class="nav-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#technologies">Technologies</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-primary" onclick="window.location.href='index.html#contact'">Get in Touch</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="about-hero">
+    <div class="gradient-mesh-dark"></div>
+    <div class="about-hero-content">
+      <h1>About KreviaTech</h1>
+      <p>Building high-quality, personalized digital solutions for growing businesses around the globe.</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="about-grid">
+    <div class="about-left">
+      <span class="eyebrow">About Us</span>
+      <h2>Technology partners who understand your business</h2>
+      <p>Founded with a mission to bridge the gap between innovative technology and real business needs, KreviaTech has grown from a small team of passionate engineers into a full-service technology consultancy trusted by startups and enterprises alike.</p>
+      <p>We don't believe in one-size-fits-all solutions. Every line of code we write, every system we architect, and every strategy we develop is tailored to the unique challenges and aspirations of each client we serve.</p>
+      
+      <div class="about-pillars">
+        <div class="about-pillar-card">
+          <h3>Global Reach</h3>
+          <p>Serving clients across 12+ countries with culturally aware solutions.</p>
+        </div>
+        <div class="about-pillar-card">
+          <h3>Agile Delivery</h3>
+          <p>Iterative development with transparent sprints and rapid time-to-market.</p>
+        </div>
+        <div class="about-pillar-card">
+          <h3>Dedicated Teams</h3>
+          <p>Cross-functional squads fully embedded in your project lifecycle.</p>
+        </div>
+        <div class="about-pillar-card">
+          <h3>Enterprise Security</h3>
+          <p>SOC 2 compliant processes with end-to-end data protection built in.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <img src="image/about_collaborative_team.png" alt="KreviaTech Collaborative Software Engineering Team">
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo" style="margin-bottom:12px; height:24px;"></a>
+          <p>We build personalized business solutions that drive growth, efficiency, and innovation for companies of all sizes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="index.html#services">Web & App Development</a>
+          <a href="index.html#services">Custom Software</a>
+          <a href="index.html#services">AI & Automation</a>
+          <a href="index.html#services">Marketing Automation</a>
+          <a href="index.html#services">UI/UX Design</a>
+          <a href="index.html#services">Graphic & Content</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="testimonials.html">Testimonials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KreviaTech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

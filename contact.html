@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — KreviaTech</title>
+  <link rel="icon" type="image/png" href="image/K icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --primary-soft: #665efd;
+      --primary-bg-subdued-hover: #b9b9f9;
+      --brand-dark-900: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-mute: #64748d;
+      --ink-mute-2: #61718a;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --hairline: #e3e8ee;
+      --hairline-input: #a8c3de;
+      --ruby: #ea2261;
+      --rounded-sm: 6px;
+      --rounded-md: 8px;
+      --rounded-lg: 12px;
+      --rounded-pill: 9999px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 12px;
+      --spacing-lg: 16px;
+      --spacing-xl: 24px;
+      --spacing-xxl: 32px;
+      --spacing-huge: 64px;
+      --shadow-2: rgba(0, 55, 112, 0.08) 0 8px 24px, rgba(0, 55, 112, 0.04) 0 2px 6px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      gap: var(--spacing-xl);
+    }
+
+    .nav-logo img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-mute-2);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--rounded-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep);
+    }
+
+    /* CONTACT HERO */
+    .contact-hero {
+      position: relative;
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      text-align: center;
+      padding: 100px var(--spacing-xl) 80px;
+      overflow: hidden;
+    }
+
+    .gradient-mesh-dark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gradient-mesh-dark::before {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(83, 58, 253, .25) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 50% 10%, rgba(234, 34, 97, .15) 0%, transparent 50%),
+        radial-gradient(ellipse 55% 50% at 90% 30%, rgba(249, 107, 238, .12) 0%, transparent 50%);
+      filter: blur(80px);
+      opacity: 1;
+    }
+
+    .contact-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-hero h1 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: var(--spacing-md);
+      letter-spacing: -1px;
+    }
+
+    .contact-hero p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+    }
+
+    /* CONTACT WRAPPER */
+    .contact-container {
+      max-width: 1200px;
+      margin: 60px auto 80px;
+      padding: 0 var(--spacing-xl);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-huge);
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -.64px;
+      color: var(--brand-dark-900);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin-bottom: var(--spacing-xxl);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: rgba(83, 58, 253, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+
+    .contact-detail-text {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      font-feature-settings: "ss01";
+    }
+
+    .contact-detail-label {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      letter-spacing: .1px;
+      font-feature-settings: "ss01";
+    }
+
+    .contact-form {
+      background: var(--canvas);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-xxl);
+      box-shadow: var(--shadow-2);
+      border: 1px solid var(--hairline);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: var(--spacing-xxl);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-sm);
+      font-feature-settings: "ss01";
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.4;
+      font-family: inherit;
+      font-feature-settings: "ss01";
+      padding: var(--spacing-sm) var(--spacing-md);
+      border: 1px solid var(--hairline-input);
+      border-radius: var(--rounded-sm);
+      transition: border-color .15s;
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: var(--ruby);
+      margin-top: var(--spacing-xs);
+      display: none;
+      font-feature-settings: "ss01";
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--spacing-xxl);
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .form-success svg {
+      width: 48px;
+      height: 48px;
+      color: var(--primary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .form-success h4 {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .form-success p {
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-xl);
+      right: var(--spacing-xl);
+      background: var(--brand-dark-900);
+      color: var(--on-primary);
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-radius: var(--rounded-lg);
+      font-size: 14px;
+      font-weight: 300;
+      z-index: 200;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all .3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--canvas-soft);
+      border-top: 1px solid var(--hairline);
+      padding: var(--spacing-huge) var(--spacing-xl) var(--spacing-xxl);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: var(--spacing-xxl);
+      margin-bottom: var(--spacing-huge);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: var(--spacing-md);
+      transition: color .15s;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    @media(max-width:1023px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:767px) {
+      .nav-links {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo"></a>
+      <div class="nav-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#technologies">Technologies</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-primary" onclick="window.location.href='index.html#contact'">Get in Touch</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="contact-hero">
+    <div class="gradient-mesh-dark"></div>
+    <div class="contact-hero-content">
+      <h1>Contact Us</h1>
+      <p>Let's build something great together. Fill out the form below or chat with us directly.</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="contact-container">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>Whether you have a detailed brief or just a rough idea, we're here to help shape it into a solution that works for your business.</p>
+        
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-text">hello@kreviatech.com</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">WhatsApp Direct</div>
+            <div class="contact-detail-text"><a href="https://wa.me/918638476755" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:500;">+91 8638476755</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Global Presence</div>
+            <div class="contact-detail-text">UK, USA & India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form" id="contactForm">
+        <form id="formFields" onsubmit="return handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" type="text" id="fname" placeholder="John" required>
+              <div class="form-error" id="fnameErr">Please enter your first name</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" type="text" id="lname" placeholder="Doe" required>
+              <div class="form-error" id="lnameErr">Please enter your last name</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="john@company.com" required>
+            <div class="form-error" id="emailErr">Please enter a valid email address</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service">Service Interested In</label>
+            <select class="form-input" id="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Web & Application Development">Web & Application Development</option>
+              <option value="Custom Software Development">Custom Software Development</option>
+              <option value="AI Chatbots & AI Automation">AI Chatbots & AI Automation</option>
+              <option value="Marketing Automation">Marketing Automation</option>
+              <option value="UI/UX Design & Branding">UI/UX Design & Branding</option>
+              <option value="Graphic Development & Content Creation">Graphic Development & Content Creation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Project Details</label>
+            <textarea class="form-textarea" id="message" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+            <div class="form-error" id="messageErr">Please describe your project</div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%">Send Message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          <h4>Message sent successfully</h4>
+          <p>Thank you for reaching out! Our team will get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><img src="image/KreviaTech.png" alt="KreviaTech Logo" style="margin-bottom:12px; height:24px;"></a>
+          <p>We build personalized business solutions that drive growth, efficiency, and innovation for companies of all sizes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="index.html#services">Web & App Development</a>
+          <a href="index.html#services">Custom Software</a>
+          <a href="index.html#services">AI & Automation</a>
+          <a href="index.html#services">Marketing Automation</a>
+          <a href="index.html#services">UI/UX Design</a>
+          <a href="index.html#services">Graphic & Content</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="testimonials.html">Testimonials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KreviaTech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      let valid = true;
+      const fields = [
+        { id: 'fname', err: 'fnameErr', check: v => v.trim().length > 0 },
+        { id: 'lname', err: 'lnameErr', check: v => v.trim().length > 0 },
+        { id: 'email', err: 'emailErr', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'message', err: 'messageErr', check: v => v.trim().length > 10 }
+      ];
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const errEl = document.getElementById(f.err);
+        if (!f.check(el.value)) {
+          errEl.classList.add('visible');
+          el.style.borderColor = 'var(--ruby)';
+          valid = false;
+        } else {
+          errEl.classList.remove('visible');
+          el.style.borderColor = '';
+        }
+      });
+      if (document.getElementById('service').value === '') {
+        document.getElementById('service').style.borderColor = 'var(--ruby)';
+        valid = false;
+      } else {
+        document.getElementById('service').style.borderColor = '';
+      }
+      if (!valid) return false;
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      const formData = {
+        fname: document.getElementById('fname').value,
+        lname: document.getElementById('lname').value,
+        email: document.getElementById('email').value,
+        service: document.getElementById('service').value,
+        message: document.getElementById('message').value
+      };
+
+      fetch('http://localhost:3000/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.success) {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').classList.add('visible');
+          showToast('Your message has been sent successfully!');
+        } else {
+          showToast('Error: ' + (data.error || 'Failed to send message'));
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      })
+      .catch(error => {
+        console.error('Submission error:', error);
+        showToast('Error: Could not connect to mail server.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      });
+
+      return false;
+    }
+
+    document.querySelectorAll('.form-input, .form-textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        el.style.borderColor = '';
+        const errEl = el.parentElement.querySelector('.form-error');
+        if (errEl) errEl.classList.remove('visible');
+      });
+    });
+  </script>
+
+</body>
+
+</html>
